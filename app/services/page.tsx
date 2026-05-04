@@ -1,47 +1,11 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Code2, PenTool, Layers, Rocket, Sparkles, Smartphone, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Clock, Star } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-
-const services = [
-  {
-    icon: PenTool,
-    title: "UI / UX Design",
-    desc: "End-to-end product design — wireframes, prototypes, design systems built for clarity and scale.",
-    bullets: ["User research", "Wireframing", "Hi-fi prototypes"],
-  },
-  {
-    icon: Code2,
-    title: "Fullstack Development",
-    desc: "Production-ready web apps with Next.js, Node.js, and modern infra. Clean code, fast ship cycles.",
-    bullets: ["Next.js / React", "Node / Postgres", "Cloud deployment"],
-  },
-  {
-    icon: Layers,
-    title: "Webflow & No-Code",
-    desc: "Pixel-perfect marketing sites on Webflow & Framer with custom CMS and rich interactions.",
-    bullets: ["Webflow CMS", "Framer interactions", "SEO ready"],
-  },
-  {
-    icon: Sparkles,
-    title: "Brand Identity",
-    desc: "Logos, type systems and brand guidelines that make startups look like the category leader.",
-    bullets: ["Logo design", "Type & color", "Guidelines"],
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile App Design",
-    desc: "iOS & Android product flows that feel native — refined motion, accessible patterns, polish.",
-    bullets: ["iOS / Android", "Motion specs", "Design tokens"],
-  },
-  {
-    icon: Rocket,
-    title: "MVP in 30 Days",
-    desc: "From idea to shipped — design + build sprint focused on real users, real feedback, real revenue.",
-    bullets: ["Sprint planning", "Build & ship", "Iterate"],
-  },
-];
+import { services } from "@/lib/services";
 
 export default function ServicesPage() {
   return (
@@ -59,35 +23,69 @@ export default function ServicesPage() {
       <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {services.map((s, i) => (
           <motion.article
-            key={s.title}
+            key={s.slug}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: i * 0.06 }}
             whileHover={{ y: -4 }}
-            className="group relative bg-panel border border-line rounded-2xl p-6 hover:border-accent/60 transition-colors"
+            className="group relative bg-panel border border-line rounded-2xl overflow-hidden hover:border-accent/60 transition-colors flex flex-col"
           >
-            <div className="flex items-start justify-between">
-              <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+            {/* Banner */}
+            <Link
+              href={`/services/${s.slug}`}
+              className="relative block aspect-[16/10] overflow-hidden"
+            >
+              <Image
+                src={s.banner}
+                alt={s.title}
+                fill
+                sizes="(max-width:1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/40 to-transparent" />
+              <div className="absolute top-3 left-3 w-11 h-11 rounded-xl bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center text-accent">
                 <s.icon size={20} />
               </div>
-              <ArrowUpRight
-                size={18}
-                className="text-muted group-hover:text-accent group-hover:rotate-45 transition-all"
-              />
+              <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-accent text-black flex items-center justify-center opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
+                <ArrowUpRight size={16} />
+              </div>
+            </Link>
+
+            {/* Body */}
+            <div className="p-6 flex-1 flex flex-col">
+              <h3 className="font-display text-lg leading-snug min-h-[3rem]">
+                {s.title}
+              </h3>
+              <p className="mt-2 text-sm text-muted leading-relaxed line-clamp-2">
+                {s.short}
+              </p>
+
+              <div className="mt-5 pt-5 border-t border-line space-y-2 text-xs text-muted">
+                <div className="flex items-center gap-2">
+                  <Clock size={13} className="text-accent" /> {s.delivery}
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="flex items-center gap-0.5 text-accent">
+                    {Array.from({ length: 5 }).map((_, k) => (
+                      <Star key={k} size={12} fill="currentColor" />
+                    ))}
+                  </span>
+                  {s.rating}
+                </div>
+              </div>
+
+              <Link
+                href={`/services/${s.slug}`}
+                className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent group/link self-start"
+              >
+                See Details
+                <ArrowUpRight
+                  size={14}
+                  className="group-hover/link:rotate-45 transition-transform"
+                />
+              </Link>
             </div>
-            <h3 className="mt-5 font-display text-xl">{s.title}</h3>
-            <p className="mt-2 text-sm text-muted leading-relaxed">{s.desc}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {s.bullets.map((b) => (
-                <li
-                  key={b}
-                  className="text-[11px] px-2.5 py-1 rounded-full border border-line text-white/80"
-                >
-                  {b}
-                </li>
-              ))}
-            </ul>
           </motion.article>
         ))}
       </div>
@@ -105,7 +103,7 @@ export default function ServicesPage() {
             Tell me about your project — I&apos;ll get back within 24 hours.
           </p>
         </div>
-        <a
+        <Link
           href="/contact"
           className="group inline-flex items-center gap-2 bg-accent text-black font-medium pl-2 pr-4 py-2 rounded-full hover:shadow-glow transition-shadow"
         >
@@ -113,7 +111,7 @@ export default function ServicesPage() {
             <ArrowUpRight size={15} />
           </span>
           Start a project
-        </a>
+        </Link>
       </motion.div>
     </section>
   );

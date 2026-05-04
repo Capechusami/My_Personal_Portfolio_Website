@@ -57,30 +57,36 @@ export default function ProfileCard() {
       {/* bottom info */}
       <div className="px-2 pt-5 pb-2">
         <h2 className="font-display text-2xl md:text-[26px] tracking-tight">
-          Hey, I&apos;m Isak
+          Hey There <span className="inline-block animate-floaty">👋</span>,
+          <br />
+          I&apos;m <span className="text-accent">Samuel</span>
         </h2>
         <p className="mt-2 text-[13px] leading-relaxed text-muted max-w-[36ch]">
-          I help startups grow with smart design and{" "}
-          <span className="text-white/80">no-code development</span>, based in
-          Cupertino, CA.
+          A skilled WordPress developer & full-stack engineer crafting
+          responsive, fast-loading, SEO-optimized websites.
         </p>
 
-        <div className="mt-5 flex items-center gap-3">
-          <Link
-            href="/contact"
+        <div className="mt-5 flex items-center gap-3 flex-wrap">
+          <a
+            href="/cv.pdf"
             className="group flex items-center gap-2 bg-accent text-black font-medium pl-1.5 pr-4 py-1.5 rounded-full hover:shadow-glow transition-shadow"
           >
-            <span className="w-7 h-7 rounded-full bg-black text-accent flex items-center justify-center group-hover:rotate-45 transition-transform">
-              <ArrowUpRight size={15} />
+            <span className="w-7 h-7 rounded-full bg-black text-accent flex items-center justify-center group-hover:translate-y-0.5 transition-transform">
+              <Download size={14} />
             </span>
-            <span className="text-sm">Let&apos;s talk</span>
-          </Link>
-          <a
-            href="#"
-            className="flex items-center gap-2 text-sm text-white/80 hover:text-white px-2"
-          >
-            <Download size={15} /> Download CV
+            <span className="text-sm">Download CV</span>
           </a>
+          <Link
+            href="/contact"
+            className="flex items-center gap-1.5 text-sm text-white/80 hover:text-accent px-2"
+          >
+            Hire me <ArrowUpRight size={14} />
+          </Link>
+        </div>
+
+        <div className="mt-4 inline-flex items-center gap-2 text-[11px] px-3 py-1.5 rounded-full border border-accent/30 bg-accent/10 text-accent">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+          Elementor Expert
         </div>
       </div>
     </motion.div>

@@ -4,14 +4,15 @@ import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import TopBar from "@/components/TopBar";
 import PageTransition from "@/components/PageTransition";
+import Footer from "@/components/Footer";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: "Isak — Fullstack Developer & UI/UX Designer",
+  title: "Samuel — Full-Stack & WordPress Developer",
   description:
-    "I'm building websites & brands that people remember. Fullstack developer and UI/UX designer.",
+    "Building modern websites that perform. Full-Stack Developer, WordPress Expert, and UI/UX Designer.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -23,6 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Sidebar />
           <main className="lg:pr-16">
             <PageTransition>{children}</PageTransition>
+            <div className="lg:pr-0">
+              <Footer />
+            </div>
           </main>
         </div>
       </body>

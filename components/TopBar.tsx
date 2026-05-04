@@ -30,10 +30,10 @@ export default function TopBar() {
       >
         <Link href="/" className="flex items-center gap-2 group">
           <span className="relative w-9 h-9 rounded-full bg-accent flex items-center justify-center text-black font-bold">
-            <span className="font-display text-sm">IK</span>
+            <span className="font-display text-sm">S</span>
           </span>
           <span className="hidden sm:block font-display tracking-tight text-sm">
-            isak<span className="text-accent">.</span>dev
+            samuel<span className="text-accent">.</span>dev
           </span>
         </Link>
       </motion.div>

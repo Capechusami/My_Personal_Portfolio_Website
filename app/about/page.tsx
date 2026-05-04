@@ -1,132 +1,533 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import PageHeader from "@/components/PageHeader";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  GraduationCap,
+  Plus,
+  Minus,
+  Download,
+  CheckCircle2,
+} from "lucide-react";
 import Counter from "@/components/Counter";
 
+const fadeUp = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+};
+
+/* ---------------- Data ---------------- */
+
+const personal = [
+  ["Full Name", "Samuel Tesfachew"],
+  ["Age", "21 Years"],
+  ["Nationality", "Ethiopian"],
+  ["Freelance", "Available", true],
+  ["Address", "Addis Ababa"],
+  ["Phone", "+251 926 836 442"],
+  ["Email", "sami.bachiti@gmail.com"],
+  ["Languages", "English, Amharic"],
+] as const;
+
 const skills = [
-  { name: "UI / UX Design", level: 96 },
-  { name: "React / Next.js", level: 92 },
-  { name: "Node.js / APIs", level: 88 },
-  { name: "Webflow / Framer", level: 90 },
-  { name: "Motion & Interaction", level: 85 },
+  { name: "WordPress", level: 95 },
+  { name: "Elementor", level: 97 },
+  { name: "Figma", level: 85 },
+  { name: "React", level: 89 },
+  { name: "PHP", level: 75 },
 ];
 
-const timeline = [
-  { year: "2024", title: "Senior Product Designer", company: "Linear Labs" },
-  { year: "2022", title: "Fullstack Developer", company: "Stripe (contract)" },
-  { year: "2020", title: "UI/UX Designer", company: "Framer Studio" },
-  { year: "2018", title: "Frontend Developer", company: "Freelance" },
+const experience = [
+  {
+    company: "Yencomad Construction Plc",
+    role: "WordPress Developer (Intern)",
+    period: "May 20, 2025 — Present",
+    desc: "Experienced in building responsive, fast, and SEO-friendly WordPress websites. Skilled in custom themes, plugin integration, and creating seamless user experiences that support business growth.",
+    cert: true,
+  },
+  {
+    company: "XOKA IT Solution",
+    role: "Full Stack Developer (Intern)",
+    period: "Jun 30 — Sept 6, 2025",
+    desc: "Proficient in developing dynamic, scalable web applications using modern technologies. Experienced in both front-end and back-end development, building responsive interfaces, and ensuring seamless performance across platforms.",
+    cert: true,
+  },
+  {
+    company: "Freelance",
+    role: "WordPress Developer & Full Stack Developer",
+    period: "2024 — Present",
+    desc: "Building custom WordPress sites and full-stack web applications for clients worldwide. Focus on clean code, performance optimization, SEO, and ongoing support to help businesses grow online.",
+    cert: false,
+  },
 ];
+
+const education = [
+  {
+    school: "Adama Science and Technology University (ASTU)",
+    title: "Bachelor's degree in Computer Science and Engineering",
+    period: "2023 — Present",
+    desc: "Developing a strong foundation in programming, software development, algorithms, and system design. Gaining practical skills in web development, full-stack applications, and problem-solving to build effective and scalable digital solutions.",
+  },
+];
+
+const certificates = [
+  {
+    issuer: "Coursera",
+    title: "Introduction to HTML, CSS & JavaScript",
+    desc: "A strong foundation in front-end web development — building structured pages, styling responsive layouts, and adding interactivity with JavaScript.",
+  },
+  {
+    issuer: "Udemy",
+    title: "Advanced WordPress Course for Professionals",
+    desc: "In-depth knowledge of custom theme and plugin development, responsive design, optimization, and SEO best practices.",
+  },
+  {
+    issuer: "Udemy",
+    title: "Complete WordPress Website Developer Course",
+    desc: "Mastered full WordPress site creation — installation to deployment, theme customization, plugin integration, and responsive design.",
+  },
+  {
+    issuer: "Udemy",
+    title: "Foundation of Web Development: CSS, Bootstrap, JS, React",
+    desc: "Hands-on experience with CSS, Bootstrap, JavaScript, and React — building responsive, interactive, and modern web interfaces.",
+  },
+  {
+    issuer: "Udemy",
+    title: "UI/UX with Figma and Adobe XD",
+    desc: "Wireframing, prototyping, and interface design fundamentals — creating intuitive, user-centered digital experiences.",
+  },
+  {
+    issuer: "Udacity",
+    title: "Programming Fundamentals",
+    desc: "Algorithms, data structures, and problem-solving fundamentals — the logic behind efficient and scalable software.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What services do you offer as a developer?",
+    a: "I specialize in WordPress development, full-stack web development, UI/UX design, and modern front-end technologies. I build responsive, fast, and secure websites tailored to business needs.",
+  },
+  {
+    q: "Can you build a fully custom website from scratch?",
+    a: "Absolutely. From wireframes and design to backend, deployment, and SEO setup — I handle the full process. Whether you need a custom WordPress build or a Next.js full-stack app, I tailor every detail to your goals.",
+  },
+  {
+    q: "Do you provide ongoing maintenance and support?",
+    a: "Yes. I offer flexible monthly maintenance plans covering updates, security patches, performance monitoring, content edits, and technical support — so your site stays optimized long after launch.",
+  },
+  {
+    q: "How long does it take to complete a project?",
+    a: "Most WordPress sites ship in 7–14 days. Full-stack web apps typically take 2–4 weeks depending on scope. After our first call, I send a clear timeline with milestones so you know exactly what to expect.",
+  },
+];
+
+/* ---------------- Page ---------------- */
 
 export default function AboutPage() {
   return (
-    <section className="max-w-[1320px] mx-auto pb-20">
-      <PageHeader
-        eyebrow="About me"
-        title={
-          <>
-            Designing <span className="highlight-pill">products</span> people{" "}
-            actually love using.
-          </>
-        }
-        description="I'm Isak — a fullstack developer and UI/UX designer with 10+ years crafting interfaces, brands, and end-to-end web products for ambitious startups."
-      />
+    <section className="max-w-[1320px] mx-auto pb-10 space-y-28">
+      <Hero />
+      <SkillsSection />
+      <ExperienceSection />
+      <EducationSection />
+      <FAQSection />
+    </section>
+  );
+}
 
-      <div className="mt-14 grid lg:grid-cols-[420px_1fr] gap-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="relative aspect-[4/5] rounded-[24px] overflow-hidden border border-line bg-panel"
-        >
+/* ---------------- Hero ---------------- */
+
+function Hero() {
+  return (
+    <div className="grid lg:grid-cols-[420px_1fr] gap-8 lg:gap-12 items-start">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="relative bg-panel rounded-[28px] border border-line p-3 overflow-hidden"
+      >
+        <div className="relative aspect-[4/5] rounded-[22px] overflow-hidden">
           <Image
-            src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=900&auto=format&fit=crop"
-            alt="Portrait"
+            src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=1200&auto=format&fit=crop"
+            alt="Samuel"
             fill
+            priority
             sizes="(max-width: 1024px) 100vw, 420px"
-            className="object-cover grayscale"
+            className="object-cover grayscale contrast-[1.05]"
           />
-          <div className="absolute bottom-4 left-4 right-4 glass border border-white/10 rounded-2xl p-4 flex items-center gap-4">
-            <span className="relative flex w-2.5 h-2.5">
+          <div className="absolute top-3 left-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs bg-black/50 backdrop-blur border border-white/10">
+            <span className="relative flex w-2 h-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-70 animate-ping" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
             </span>
-            <div className="text-xs">
-              <div className="font-medium">Currently in Cupertino, CA</div>
-              <div className="text-muted">Open to remote collaborations</div>
-            </div>
-          </div>
-        </motion.div>
-
-        <div>
-          <div className="grid grid-cols-3 gap-4">
-            {[
-              { n: 10, s: "+", l: "Years exp." },
-              { n: 120, s: "+", l: "Projects shipped" },
-              { n: 6, s: "x", l: "Industry awards" },
-            ].map((s, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 * i, duration: 0.5 }}
-                className="bg-panel border border-line rounded-2xl p-5"
-              >
-                <div className="font-display text-3xl">
-                  <Counter to={s.n} suffix={s.s} />
-                </div>
-                <div className="text-xs text-muted mt-1">{s.l}</div>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-10">
-            <h3 className="font-display text-xl mb-5">Skill set</h3>
-            <div className="space-y-4">
-              {skills.map((s, i) => (
-                <div key={s.name}>
-                  <div className="flex justify-between text-sm mb-1.5">
-                    <span>{s.name}</span>
-                    <span className="text-muted">{s.level}%</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-line overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${s.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.1, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                      className="h-full bg-accent"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-12">
-            <h3 className="font-display text-xl mb-5">Experience</h3>
-            <ol className="relative border-l border-line ml-2">
-              {timeline.map((t, i) => (
-                <motion.li
-                  key={t.year}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="pl-6 pb-6"
-                >
-                  <span className="absolute -left-[7px] mt-1.5 w-3 h-3 rounded-full bg-accent shadow-glow" />
-                  <div className="text-xs text-muted">{t.year}</div>
-                  <div className="font-medium">{t.title}</div>
-                  <div className="text-sm text-muted">{t.company}</div>
-                </motion.li>
-              ))}
-            </ol>
+            Available for hire
           </div>
         </div>
+      </motion.div>
+
+      <div>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="text-accent text-xs uppercase tracking-[0.25em]"
+        >
+          Hello,
+        </motion.p>
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mt-3 font-display tracking-tight text-balance text-4xl sm:text-5xl lg:text-6xl leading-[1.05]"
+        >
+          I&apos;m <span className="text-accent">Samuel</span>
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-5 text-muted leading-relaxed max-w-2xl"
+        >
+          A passionate WordPress and Full-Stack Developer with a focus on
+          creating fast, responsive, and SEO-optimized websites. I specialize in
+          building modern web solutions that not only look great but also
+          deliver seamless user experiences. From custom WordPress development
+          to full-stack web applications and intuitive UI/UX design, my goal is
+          to help businesses establish a strong online presence, engage their
+          audience, and achieve measurable growth.{" "}
+          <span className="text-white">Let&apos;s build your digital presence together!</span>
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-7 flex items-center gap-3 flex-wrap"
+        >
+          <a
+            href="/cv.pdf"
+            className="group inline-flex items-center gap-2 bg-accent text-black font-medium pl-2 pr-5 py-2.5 rounded-full hover:shadow-glow transition-shadow"
+          >
+            <span className="w-8 h-8 rounded-full bg-black text-accent flex items-center justify-center group-hover:translate-y-0.5 transition-transform">
+              <Download size={15} />
+            </span>
+            Download CV
+          </a>
+          <a
+            href="mailto:sami.bachiti@gmail.com"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line text-sm hover:border-accent hover:text-accent transition-colors"
+          >
+            Hire Me <ArrowUpRight size={14} />
+          </a>
+        </motion.div>
+
+        {/* Personal info grid */}
+        <motion.dl
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-4 bg-panel border border-line rounded-2xl p-6"
+        >
+          {personal.map(([k, v, isAvailable]) => (
+            <div key={k} className="flex justify-between items-baseline gap-3 border-b border-line/60 pb-3 last:border-0 sm:[&:nth-last-child(2)]:border-0">
+              <dt className="text-xs text-muted uppercase tracking-wider">{k}</dt>
+              <dd className={`text-sm text-right ${isAvailable ? "text-accent font-medium inline-flex items-center gap-1.5" : ""}`}>
+                {isAvailable && <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />}
+                {v}
+              </dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
-    </section>
+    </div>
+  );
+}
+
+/* ---------------- Skills ---------------- */
+
+function SkillsSection() {
+  return (
+    <div className="grid lg:grid-cols-[1fr_1.4fr] gap-12 items-start">
+      <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
+        <p className="text-accent text-xs uppercase tracking-[0.25em]">
+          My Skills
+        </p>
+        <h2 className="mt-3 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-balance">
+          Tools I work with{" "}
+          <span className="highlight-pill">every day</span>.
+        </h2>
+        <p className="mt-5 text-muted">
+          A balanced stack across design, frontend, backend, and CMS — chosen
+          for speed, scalability, and developer experience.
+        </p>
+      </motion.div>
+
+      <div className="space-y-5">
+        {skills.map((s, i) => (
+          <motion.div key={s.name} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.07 }}>
+            <div className="flex justify-between text-sm mb-2">
+              <span className="font-medium">{s.name}</span>
+              <span className="text-muted">
+                <Counter to={s.level} suffix="%" />
+              </span>
+            </div>
+            <div className="h-2 rounded-full bg-line overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                whileInView={{ width: `${s.level}%` }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full"
+                style={{ background: "linear-gradient(90deg, #36F082 0%, #22E06A 100%)" }}
+              />
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Experience ---------------- */
+
+function ExperienceSection() {
+  return (
+    <div>
+      <SectionHeader
+        icon={Briefcase}
+        eyebrow="My Experience"
+        title={
+          <>
+            Where I&apos;ve put my <span className="highlight-pill">craft</span> to work.
+          </>
+        }
+      />
+
+      <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {experience.map((e, i) => (
+          <motion.article
+            key={e.company}
+            {...fadeUp}
+            transition={{ duration: 0.5, delay: i * 0.08 }}
+            whileHover={{ y: -4 }}
+            className="group bg-panel border border-line rounded-2xl p-6 hover:border-accent/60 transition-colors flex flex-col"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="font-display text-lg leading-snug">{e.company}</h3>
+                <p className="text-sm text-accent mt-1">{e.role}</p>
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                <Briefcase size={16} />
+              </div>
+            </div>
+            <p className="mt-3 text-xs text-muted">{e.period}</p>
+            <p className="mt-4 text-sm text-muted leading-relaxed">{e.desc}</p>
+            {e.cert && (
+              <a href="#" className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent group/link self-start">
+                View Certificate
+                <ArrowUpRight size={14} className="group-hover/link:rotate-45 transition-transform" />
+              </a>
+            )}
+          </motion.article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Education ---------------- */
+
+function EducationSection() {
+  const [tab, setTab] = useState<"education" | "certificates">("education");
+
+  return (
+    <div>
+      <SectionHeader
+        icon={GraduationCap}
+        eyebrow="My Education"
+        title={
+          <>
+            Continuous <span className="highlight-pill">learning</span> &amp; certifications.
+          </>
+        }
+      />
+
+      <div className="mt-8 inline-flex p-1 bg-panel border border-line rounded-full">
+        {(["education", "certificates"] as const).map((t) => (
+          <button
+            key={t}
+            onClick={() => setTab(t)}
+            className={`text-sm px-5 py-2 rounded-full transition-all capitalize ${
+              tab === t
+                ? "bg-accent text-black font-medium"
+                : "text-white/70 hover:text-white"
+            }`}
+          >
+            {t === "education" ? "Education" : `Certificates (${certificates.length})`}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-8">
+        <AnimatePresence mode="wait">
+          {tab === "education" ? (
+            <motion.div
+              key="edu"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35 }}
+              className="grid lg:grid-cols-2 gap-5"
+            >
+              {education.map((e) => (
+                <article key={e.school} className="bg-panel border border-line rounded-2xl p-6">
+                  <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                    <GraduationCap size={18} />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl leading-snug">{e.school}</h3>
+                  <p className="text-sm text-accent mt-1">{e.title}</p>
+                  <p className="text-xs text-muted mt-2">{e.period}</p>
+                  <p className="mt-4 text-sm text-muted leading-relaxed">{e.desc}</p>
+                </article>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="certs"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35 }}
+              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            >
+              {certificates.map((c, i) => (
+                <motion.article
+                  key={c.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.05 }}
+                  whileHover={{ y: -4 }}
+                  className="group bg-panel border border-line rounded-2xl p-6 hover:border-accent/60 transition-colors flex flex-col"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-accent/30 text-accent">
+                      {c.issuer}
+                    </span>
+                    <Award size={18} className="text-accent" />
+                  </div>
+                  <h3 className="mt-4 font-display text-base leading-snug">{c.title}</h3>
+                  <p className="mt-3 text-sm text-muted leading-relaxed line-clamp-4">{c.desc}</p>
+                  <a href="#" className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent group/link self-start">
+                    View Certificate
+                    <ArrowUpRight size={14} className="group-hover/link:rotate-45 transition-transform" />
+                  </a>
+                </motion.article>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- FAQ ---------------- */
+
+function FAQSection() {
+  const [open, setOpen] = useState<number | null>(0);
+
+  return (
+    <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10 items-start">
+      <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
+        <p className="text-accent text-xs uppercase tracking-[0.25em]">FAQ</p>
+        <h2 className="mt-3 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-balance">
+          Get Your <span className="highlight-pill">Answers</span> Here
+        </h2>
+        <p className="mt-5 text-muted">
+          Common questions about working with me. Don&apos;t see yours? Reach
+          out — I usually reply within 24 hours.
+        </p>
+      </motion.div>
+
+      <div className="space-y-3">
+        {faqs.map((f, i) => {
+          const isOpen = open === i;
+          return (
+            <motion.div
+              key={f.q}
+              {...fadeUp}
+              transition={{ duration: 0.4, delay: i * 0.05 }}
+              className="bg-panel border border-line rounded-2xl overflow-hidden"
+            >
+              <button
+                onClick={() => setOpen(isOpen ? null : i)}
+                className="w-full flex items-center justify-between gap-4 p-5 text-left hover:bg-white/[0.02] transition-colors"
+              >
+                <span className="font-medium">{f.q}</span>
+                <span
+                  className={`flex-shrink-0 w-9 h-9 rounded-full border flex items-center justify-center transition-all ${
+                    isOpen
+                      ? "bg-accent text-black border-accent rotate-180"
+                      : "border-line text-muted"
+                  }`}
+                >
+                  {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+                </span>
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key="content"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-5 pb-5 text-muted leading-relaxed flex gap-3">
+                      <CheckCircle2 size={18} className="text-accent flex-shrink-0 mt-0.5" />
+                      <p>{f.a}</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Helper ---------------- */
+
+function SectionHeader({
+  icon: Icon,
+  eyebrow,
+  title,
+}: {
+  icon: any;
+  eyebrow: string;
+  title: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-end gap-4">
+      <div className="hidden sm:flex w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 items-center justify-center text-accent">
+        <Icon size={20} />
+      </div>
+      <div>
+        <p className="text-accent text-xs uppercase tracking-[0.25em]">{eyebrow}</p>
+        <h2 className="mt-2 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-balance max-w-3xl">
+          {title}
+        </h2>
+      </div>
+    </div>
   );
 }

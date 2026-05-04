@@ -8,11 +8,13 @@ export default function Counter({
   suffix = "",
   duration = 1.6,
   className,
+  pad = 0,
 }: {
   to: number;
   suffix?: string;
   duration?: number;
   className?: string;
+  pad?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
@@ -26,7 +28,8 @@ export default function Counter({
 
   useEffect(() => {
     return spring.on("change", (v) => {
-      setDisplay(Math.round(v).toString());
+      const n = Math.round(v).toString();
+      setDisplay(pad > 0 ? n.padStart(pad, "0") : n);
     });
   }, [spring]);
 
