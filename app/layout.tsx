@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import "./globals.css";
+import Sidebar from "@/components/Sidebar";
+import TopBar from "@/components/TopBar";
+import PageTransition from "@/components/PageTransition";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
+
+export const metadata: Metadata = {
+  title: "Isak — Fullstack Developer & UI/UX Designer",
+  description:
+    "I'm building websites & brands that people remember. Fullstack developer and UI/UX designer.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${display.variable}`}>
+      <body className="font-sans bg-bg text-white min-h-screen">
+        <div className="relative min-h-screen px-4 md:px-6 lg:px-8 py-4 md:py-6">
+          <TopBar />
+          <Sidebar />
+          <main className="lg:pr-16">
+            <PageTransition>{children}</PageTransition>
+          </main>
+        </div>
+      </body>
+    </html>
+  );
+}
