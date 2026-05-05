@@ -115,8 +115,10 @@ export default function HomePage() {
 
 function Hero() {
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-8 lg:gap-12 pt-4">
-      <ProfileCard />
+    <section className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-8 lg:gap-12 pt-4 items-stretch">
+      <div className="flex">
+        <ProfileCard />
+      </div>
 
       <div className="relative flex flex-col py-4 lg:py-6">
         {/* Mini profile chip */}
@@ -159,7 +161,7 @@ function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-7 text-muted max-w-xl text-base leading-[1.85]"
+            className="mt-7 text-muted max-w-xl text-base leading-relaxed"
           >
             I&apos;m Samuel — a UI/UX designer and full-stack engineer with deep
             WordPress expertise. I help startups and businesses ship beautiful,
@@ -228,7 +230,7 @@ function AboutSection() {
         <p className="text-accent text-xs uppercase tracking-[0.25em]">
           About me
         </p>
-        <h2 className="mt-3 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-balance">
+        <h2 className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.25] text-balance">
           A <span className="highlight-pill">UI/UX Designer</span> &amp;
           Full-Stack Engineer who ships{" "}
           <span className="highlight-pill">production</span>-grade work.
@@ -242,7 +244,7 @@ function AboutSection() {
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.6, delay: 0.15 }}
-        className="space-y-6 text-muted leading-[1.9] text-[15px]"
+        className="space-y-5 text-muted leading-relaxed text-base"
       >
         <p>
           I&apos;m a dedicated{" "}
@@ -437,52 +439,56 @@ function PortfolioSection() {
 
 /* ---------------- Skills ---------------- */
 
-type SkillItem = { name: string; slug: string; color: string; level: number };
+type SkillItem = { name: string; slug: string; color: string; level: number; iconUrl?: string };
 type SkillGroupFull = { category: string; items: SkillItem[] };
+
+// Devicon CDN — used for icons missing or removed from simpleicons (CSS, VS Code, etc.)
+const devicon = (name: string, variant = "original") =>
+  `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-${variant}.svg`;
 
 const skillGroupsFull: SkillGroupFull[] = [
   {
     category: "Frontend",
     items: [
-      { name: "HTML5", slug: "html5", color: "#E34F26", level: 95 },
-      { name: "CSS3", slug: "css3", color: "#1572B6", level: 92 },
-      { name: "JavaScript", slug: "javascript", color: "#F7DF1E", level: 90 },
-      { name: "TypeScript", slug: "typescript", color: "#3178C6", level: 85 },
-      { name: "React", slug: "react", color: "#61DAFB", level: 88 },
-      { name: "Next.js", slug: "nextdotjs", color: "#FFFFFF", level: 85 },
-      { name: "Tailwind", slug: "tailwindcss", color: "#06B6D4", level: 92 },
+      { name: "HTML5", slug: "html5", color: "#E34F26", level: 95, iconUrl: devicon("html5") },
+      { name: "CSS3", slug: "css3", color: "#1572B6", level: 92, iconUrl: devicon("css3") },
+      { name: "JavaScript", slug: "javascript", color: "#F7DF1E", level: 90, iconUrl: devicon("javascript") },
+      { name: "TypeScript", slug: "typescript", color: "#3178C6", level: 85, iconUrl: devicon("typescript") },
+      { name: "React", slug: "react", color: "#61DAFB", level: 88, iconUrl: devicon("react") },
+      { name: "Next.js", slug: "nextdotjs", color: "#FFFFFF", level: 85, iconUrl: devicon("nextjs") },
+      { name: "Tailwind", slug: "tailwindcss", color: "#06B6D4", level: 92, iconUrl: devicon("tailwindcss") },
     ],
   },
   {
     category: "Backend",
     items: [
-      { name: "Node.js", slug: "nodedotjs", color: "#339933", level: 82 },
-      { name: "Express", slug: "express", color: "#FFFFFF", level: 80 },
-      { name: "PHP", slug: "php", color: "#777BB4", level: 78 },
-      { name: "Python", slug: "python", color: "#3776AB", level: 72 },
-      { name: "PostgreSQL", slug: "postgresql", color: "#4169E1", level: 75 },
+      { name: "Node.js", slug: "nodedotjs", color: "#339933", level: 82, iconUrl: devicon("nodejs") },
+      { name: "Express", slug: "express", color: "#FFFFFF", level: 80, iconUrl: devicon("express") },
+      { name: "PHP", slug: "php", color: "#777BB4", level: 78, iconUrl: devicon("php") },
+      { name: "Python", slug: "python", color: "#3776AB", level: 72, iconUrl: devicon("python") },
+      { name: "PostgreSQL", slug: "postgresql", color: "#4169E1", level: 75, iconUrl: devicon("postgresql") },
     ],
   },
   {
     category: "CMS & Design",
     items: [
-      { name: "WordPress", slug: "wordpress", color: "#21759B", level: 96 },
+      { name: "WordPress", slug: "wordpress", color: "#21759B", level: 96, iconUrl: devicon("wordpress") },
       { name: "Elementor", slug: "elementor", color: "#92003B", level: 94 },
-      { name: "Figma", slug: "figma", color: "#F24E1E", level: 88 },
+      { name: "Figma", slug: "figma", color: "#F24E1E", level: 88, iconUrl: devicon("figma") },
     ],
   },
   {
     category: "Tools",
     items: [
-      { name: "Git", slug: "git", color: "#F05032", level: 85 },
-      { name: "GitHub", slug: "github", color: "#FFFFFF", level: 88 },
+      { name: "Git", slug: "git", color: "#F05032", level: 85, iconUrl: devicon("git") },
+      { name: "GitHub", slug: "github", color: "#FFFFFF", level: 88, iconUrl: devicon("github") },
       { name: "Postman", slug: "postman", color: "#FF6C37", level: 80 },
-      { name: "VS Code", slug: "visualstudiocode", color: "#007ACC", level: 90 },
+      { name: "VS Code", slug: "visualstudiocode", color: "#007ACC", level: 90, iconUrl: devicon("vscode") },
     ],
   },
 ];
 
-function SkillRing({ level, color, size = 80 }: { level: number; color: string; size?: number }) {
+function SkillRing({ level, color, size = 96 }: { level: number; color: string; size?: number }) {
   const r = (size - 10) / 2;
   const circ = 2 * Math.PI * r;
   const dash = (level / 100) * circ;
@@ -495,34 +501,25 @@ function SkillRing({ level, color, size = 80 }: { level: number; color: string; 
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="absolute inset-0"
     >
       <circle
         cx={size / 2} cy={size / 2} r={r}
-        fill="none" stroke="#1e2920" strokeWidth={6}
+        fill="none" stroke="#1e2920" strokeWidth={4}
       />
       <motion.circle
         cx={size / 2} cy={size / 2} r={r}
         fill="none"
         stroke={color}
-        strokeWidth={6}
+        strokeWidth={4}
         strokeLinecap="round"
         strokeDasharray={`${circ}`}
         initial={{ strokeDashoffset: circ }}
         whileInView={{ strokeDashoffset: circ - dash }}
         viewport={{ once: true }}
-        transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
+        transition={{ duration: 1.4, ease: "easeOut", delay: 0.2 }}
         style={{ transform: `rotate(-90deg)`, transformOrigin: "center" }}
       />
-      <text
-        x={size / 2} y={size / 2 + 5}
-        textAnchor="middle"
-        fontSize="13"
-        fontWeight="700"
-        fill="#fff"
-        fontFamily="sans-serif"
-      >
-        {level}%
-      </text>
     </motion.svg>
   );
 }
@@ -539,7 +536,7 @@ function SkillsSection() {
           </>
         }
       />
-      <p className="mt-5 text-muted max-w-2xl text-[15px] leading-[1.85]">
+      <p className="mt-5 text-muted max-w-2xl text-base leading-relaxed">
         A balanced stack across design, frontend, backend, CMS, and tools —
         chosen for speed, scalability, and developer experience.
       </p>
@@ -568,19 +565,23 @@ function SkillsSection() {
                   whileHover={{ y: -4, scale: 1.04 }}
                   className="group flex flex-col items-center gap-3 bg-panel border border-line rounded-2xl p-4 pt-5 hover:border-accent/60 transition-colors"
                 >
-                  <div className="relative">
-                    <SkillRing level={t.level} color={t.color} size={76} />
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <img
-                        src={`https://cdn.simpleicons.org/${t.slug}/${t.color.replace('#','')}`}
-                        alt={t.name}
-                        width={22}
-                        height={22}
-                        className="opacity-90 group-hover:opacity-100 transition-opacity mt-[-18px]"
-                        loading="lazy"
-                        onError={(e) => { (e.target as HTMLImageElement).src = `https://cdn.simpleicons.org/${t.slug}/ffffff`; }}
-                      />
-                    </div>
+                  <div className="relative w-24 h-24 flex items-center justify-center">
+                    <SkillRing level={t.level} color={t.color} size={96} />
+                    <img
+                      src={t.iconUrl ?? `https://cdn.simpleicons.org/${t.slug}/${t.color.replace('#','')}`}
+                      alt={t.name}
+                      width={40}
+                      height={40}
+                      className="relative z-10 opacity-95 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"
+                      loading="lazy"
+                      onError={(e) => {
+                        const img = e.target as HTMLImageElement;
+                        if (!img.dataset.fallback) {
+                          img.dataset.fallback = "1";
+                          img.src = `https://cdn.simpleicons.org/${t.slug}/ffffff`;
+                        }
+                      }}
+                    />
                   </div>
                   <div className="text-xs text-center font-medium text-white/85 group-hover:text-accent transition-colors leading-tight">
                     {t.name}
@@ -767,7 +768,7 @@ function SectionHeader({
         <p className="text-accent text-xs uppercase tracking-[0.25em]">
           {eyebrow}
         </p>
-        <h2 className="mt-3 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-balance max-w-3xl">
+        <h2 className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.25] text-balance max-w-3xl">
           {title}
         </h2>
       </div>

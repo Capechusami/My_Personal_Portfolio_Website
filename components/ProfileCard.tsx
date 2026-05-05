@@ -38,10 +38,10 @@ export default function ProfileCard() {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="relative w-full bg-panel rounded-[28px] border border-line p-3 md:p-4 overflow-hidden flex flex-col"
+      className="relative w-full h-full bg-panel rounded-[28px] border border-line p-3 md:p-4 overflow-hidden flex flex-col"
     >
       {/* portrait container */}
-      <div className="relative rounded-[22px] overflow-hidden aspect-[3/4] bg-black">
+      <div className="relative rounded-[22px] overflow-hidden bg-black flex-1 min-h-[420px]">
         <Image
           src="/profile.jpg"
           alt="Portrait of Samuel Tesfachew"
