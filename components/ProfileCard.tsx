@@ -38,12 +38,12 @@ export default function ProfileCard() {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="relative w-full bg-panel rounded-[28px] border border-line p-3 md:p-4 overflow-hidden"
+      className="relative w-full bg-panel rounded-[28px] border border-line p-3 md:p-4 overflow-hidden flex flex-col"
     >
       {/* portrait container */}
-      <div className="relative rounded-[22px] overflow-hidden aspect-[4/5] bg-black">
+      <div className="relative rounded-[22px] overflow-hidden aspect-[3/4] bg-black">
         <Image
-          src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=1200&auto=format&fit=crop"
+          src="/profile.jpg"
           alt="Portrait of Samuel Tesfachew"
           fill
           priority
@@ -88,7 +88,7 @@ export default function ProfileCard() {
       </div>
 
       {/* bottom info */}
-      <div className="px-2 pt-5 pb-2">
+      <div className="px-2 pt-4 pb-3">
         <h2 className="font-display text-2xl md:text-[26px] tracking-tight leading-[1.15]">
           Hey, I&apos;m{" "}
           <span className="text-accent">Samuel</span>{" "}

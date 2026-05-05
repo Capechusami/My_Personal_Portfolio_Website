@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Linkedin, Send, ArrowUpRight, Instagram, MessageCircle } from "lucide-react";
 import { useState } from "react";
-import { Mark } from "./Logo";
+import { Wordmark } from "./Logo";
 
 export default function Footer() {
   const [q, setQ] = useState("");
@@ -52,14 +52,7 @@ export default function Footer() {
       <div className="grid lg:grid-cols-4 gap-10 py-14">
         {/* About */}
         <div className="lg:col-span-2">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="w-9 h-9 rounded-full bg-accent text-black flex items-center justify-center font-bold font-display">
-              S
-            </span>
-            <span className="font-display text-lg">
-              samuel<span className="text-accent">.</span>dev
-            </span>
-          </Link>
+          <Wordmark />
           <p className="mt-5 text-muted max-w-md text-sm leading-relaxed">
             Creating fast, secure, and user-focused websites that boost
             engagement, strengthen online presence, and drive measurable
@@ -130,15 +123,15 @@ export default function Footer() {
           )}
           <p className="mt-3 text-xs text-muted">
             Or email{" "}
-            <a href="mailto:hello@samuel.dev" className="text-accent">
-              hello@samuel.dev
+            <a href="mailto:sami.bachiti@gmail.com" className="text-accent">
+              sami.bachiti@gmail.com
             </a>
           </p>
         </div>
       </div>
 
       <div className="border-t border-line py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
-        <p>© {new Date().getFullYear()} Samuel. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Samuel Tesfachew. All rights reserved.</p>
         <p>
           Built with <span className="text-accent">Next.js</span> & lots of coffee.
         </p>

@@ -102,7 +102,7 @@ export const services: Service[] = [
     short:
       "End-to-end product design — research, wireframes, prototypes, and design systems built for clarity and scale.",
     banner:
-      "https://images.unsplash.com/photo-1561070791-2526d30994b8?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1600&auto=format&fit=crop",
     delivery: "7-14 Days Delivery",
     rating: "4.9 (10+ Reviews)",
     startingPrice: "$650",

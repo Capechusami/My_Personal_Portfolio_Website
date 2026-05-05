@@ -44,7 +44,7 @@ export default function TopBar() {
       >
         <span className="relative w-7 h-7 rounded-full overflow-hidden border border-line">
           <Image
-            src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=200&auto=format&fit=crop"
+            src="/profile.jpg"
             alt="Samuel Tesfachew"
             fill
             sizes="28px"

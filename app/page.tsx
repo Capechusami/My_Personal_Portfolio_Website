@@ -68,52 +68,6 @@ const portfolio = [
   },
 ];
 
-// Technology logos served from simple-icons CDN.
-// `slug` is the simple-icons slug; `c` is hex colour for branded fallback.
-type Tech = { name: string; slug: string };
-type SkillGroup = { category: string; items: Tech[] };
-
-const skillGroups: SkillGroup[] = [
-  {
-    category: "Frontend",
-    items: [
-      { name: "HTML5", slug: "html5" },
-      { name: "CSS3", slug: "css3" },
-      { name: "JavaScript", slug: "javascript" },
-      { name: "TypeScript", slug: "typescript" },
-      { name: "React", slug: "react" },
-      { name: "Next.js", slug: "nextdotjs" },
-      { name: "Tailwind CSS", slug: "tailwindcss" },
-    ],
-  },
-  {
-    category: "Backend",
-    items: [
-      { name: "Node.js", slug: "nodedotjs" },
-      { name: "Express", slug: "express" },
-      { name: "PHP", slug: "php" },
-      { name: "Python", slug: "python" },
-      { name: "PostgreSQL", slug: "postgresql" },
-    ],
-  },
-  {
-    category: "CMS & Design",
-    items: [
-      { name: "WordPress", slug: "wordpress" },
-      { name: "Elementor", slug: "elementor" },
-      { name: "Figma", slug: "figma" },
-    ],
-  },
-  {
-    category: "Tools",
-    items: [
-      { name: "Git", slug: "git" },
-      { name: "GitHub", slug: "github" },
-      { name: "Postman", slug: "postman" },
-      { name: "VS Code", slug: "visualstudiocode" },
-    ],
-  },
-];
 
 const testimonials = [
   {
@@ -145,7 +99,7 @@ const UPWORK_URL = "https://www.upwork.com/freelancers/~01fc38a8fe4cea92fd";
 
 export default function HomePage() {
   return (
-    <div className="max-w-[1320px] mx-auto space-y-28">
+    <div className="max-w-[1320px] mx-auto space-y-32 px-4 sm:px-6 lg:px-8">
       <Hero />
       <AboutSection />
       <ServicesSection />
@@ -161,10 +115,10 @@ export default function HomePage() {
 
 function Hero() {
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-6 lg:gap-10">
+    <section className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-8 lg:gap-12 pt-4">
       <ProfileCard />
 
-      <div className="relative flex flex-col py-2 lg:py-4">
+      <div className="relative flex flex-col py-4 lg:py-6">
         {/* Mini profile chip */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -174,7 +128,7 @@ function Hero() {
         >
           <span className="relative w-10 h-10 rounded-full overflow-hidden border border-line">
             <Image
-              src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=200&auto=format&fit=crop"
+              src="/profile.jpg"
               alt="Samuel Tesfachew"
               fill
               sizes="40px"
@@ -190,7 +144,7 @@ function Hero() {
         </motion.div>
 
         {/* Headline */}
-        <div className="mt-8 lg:mt-6">
+        <div className="mt-10 lg:mt-8">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -205,7 +159,7 @@ function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-6 text-muted max-w-xl text-base"
+            className="mt-7 text-muted max-w-xl text-base leading-[1.85]"
           >
             I&apos;m Samuel — a UI/UX designer and full-stack engineer with deep
             WordPress expertise. I help startups and businesses ship beautiful,
@@ -213,8 +167,7 @@ function Hero() {
           </motion.p>
         </div>
 
-        {/* Ribbon graphic — placed BELOW headline, contained to right column */}
-        <div className="relative mt-10 hidden lg:block">
+        <div className="relative mt-12 hidden lg:block">
           <div className="relative h-[180px] w-full pointer-events-none">
             <div className="absolute inset-0 flex items-center justify-end">
               <div className="relative w-[88%] max-w-[640px]">
@@ -236,8 +189,7 @@ function Hero() {
           </div>
         </div>
 
-        {/* hero stats */}
-        <div className="mt-10 lg:mt-8 relative z-10">
+        <div className="mt-12 lg:mt-10 relative z-10">
           <StatsRow />
         </div>
       </div>
@@ -271,7 +223,7 @@ function StatsRow() {
 
 function AboutSection() {
   return (
-    <section id="about" className="grid lg:grid-cols-2 gap-12 items-start">
+    <section id="about" className="grid lg:grid-cols-2 gap-16 items-start">
       <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
         <p className="text-accent text-xs uppercase tracking-[0.25em]">
           About me
@@ -290,7 +242,7 @@ function AboutSection() {
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.6, delay: 0.15 }}
-        className="space-y-5 text-muted leading-relaxed"
+        className="space-y-6 text-muted leading-[1.9] text-[15px]"
       >
         <p>
           I&apos;m a dedicated{" "}
@@ -341,7 +293,7 @@ function ServicesSection() {
         rightCta={{ href: "/services", label: "View All Services" }}
       />
 
-      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {featured.map((s, i) => (
           <motion.article
             key={s.slug}
@@ -360,10 +312,11 @@ function ServicesSection() {
                 fill
                 sizes="(max-width:1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
+                unoptimized={false}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/40 to-transparent" />
               <div className="absolute top-3 left-3 w-11 h-11 rounded-xl bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center text-accent">
-                <s.icon size={20} />
+                {<s.icon size={20} />}
               </div>
               <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-accent text-black flex items-center justify-center opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
                 <ArrowUpRight size={16} />
@@ -484,6 +437,96 @@ function PortfolioSection() {
 
 /* ---------------- Skills ---------------- */
 
+type SkillItem = { name: string; slug: string; color: string; level: number };
+type SkillGroupFull = { category: string; items: SkillItem[] };
+
+const skillGroupsFull: SkillGroupFull[] = [
+  {
+    category: "Frontend",
+    items: [
+      { name: "HTML5", slug: "html5", color: "#E34F26", level: 95 },
+      { name: "CSS3", slug: "css3", color: "#1572B6", level: 92 },
+      { name: "JavaScript", slug: "javascript", color: "#F7DF1E", level: 90 },
+      { name: "TypeScript", slug: "typescript", color: "#3178C6", level: 85 },
+      { name: "React", slug: "react", color: "#61DAFB", level: 88 },
+      { name: "Next.js", slug: "nextdotjs", color: "#FFFFFF", level: 85 },
+      { name: "Tailwind", slug: "tailwindcss", color: "#06B6D4", level: 92 },
+    ],
+  },
+  {
+    category: "Backend",
+    items: [
+      { name: "Node.js", slug: "nodedotjs", color: "#339933", level: 82 },
+      { name: "Express", slug: "express", color: "#FFFFFF", level: 80 },
+      { name: "PHP", slug: "php", color: "#777BB4", level: 78 },
+      { name: "Python", slug: "python", color: "#3776AB", level: 72 },
+      { name: "PostgreSQL", slug: "postgresql", color: "#4169E1", level: 75 },
+    ],
+  },
+  {
+    category: "CMS & Design",
+    items: [
+      { name: "WordPress", slug: "wordpress", color: "#21759B", level: 96 },
+      { name: "Elementor", slug: "elementor", color: "#92003B", level: 94 },
+      { name: "Figma", slug: "figma", color: "#F24E1E", level: 88 },
+    ],
+  },
+  {
+    category: "Tools",
+    items: [
+      { name: "Git", slug: "git", color: "#F05032", level: 85 },
+      { name: "GitHub", slug: "github", color: "#FFFFFF", level: 88 },
+      { name: "Postman", slug: "postman", color: "#FF6C37", level: 80 },
+      { name: "VS Code", slug: "visualstudiocode", color: "#007ACC", level: 90 },
+    ],
+  },
+];
+
+function SkillRing({ level, color, size = 80 }: { level: number; color: string; size?: number }) {
+  const r = (size - 10) / 2;
+  const circ = 2 * Math.PI * r;
+  const dash = (level / 100) * circ;
+  return (
+    <motion.svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      initial={{ opacity: 0, scale: 0.7 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <circle
+        cx={size / 2} cy={size / 2} r={r}
+        fill="none" stroke="#1e2920" strokeWidth={6}
+      />
+      <motion.circle
+        cx={size / 2} cy={size / 2} r={r}
+        fill="none"
+        stroke={color}
+        strokeWidth={6}
+        strokeLinecap="round"
+        strokeDasharray={`${circ}`}
+        initial={{ strokeDashoffset: circ }}
+        whileInView={{ strokeDashoffset: circ - dash }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
+        style={{ transform: `rotate(-90deg)`, transformOrigin: "center" }}
+      />
+      <text
+        x={size / 2} y={size / 2 + 5}
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="700"
+        fill="#fff"
+        fontFamily="sans-serif"
+      >
+        {level}%
+      </text>
+    </motion.svg>
+  );
+}
+
 function SkillsSection() {
   return (
     <section id="skills">
@@ -496,46 +539,50 @@ function SkillsSection() {
           </>
         }
       />
-      <p className="mt-4 text-muted max-w-2xl">
+      <p className="mt-5 text-muted max-w-2xl text-[15px] leading-[1.85]">
         A balanced stack across design, frontend, backend, CMS, and tools —
         chosen for speed, scalability, and developer experience.
       </p>
 
-      <div className="mt-10 space-y-10">
-        {skillGroups.map((g, gi) => (
+      <div className="mt-12 space-y-12">
+        {skillGroupsFull.map((g, gi) => (
           <motion.div
             key={g.category}
             {...fadeUp}
             transition={{ duration: 0.5, delay: gi * 0.05 }}
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 mb-6">
               <span className="w-8 h-px bg-accent" />
               <h3 className="text-sm uppercase tracking-[0.25em] text-white/90">
                 {g.category}
               </h3>
             </div>
-            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
               {g.items.map((t, i) => (
                 <motion.div
                   key={t.name}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.04 }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
                   whileHover={{ y: -4, scale: 1.04 }}
-                  className="group flex flex-col items-center gap-3 bg-panel border border-line rounded-2xl p-4 hover:border-accent/60 hover:bg-accent/[0.04] transition-colors"
+                  className="group flex flex-col items-center gap-3 bg-panel border border-line rounded-2xl p-4 pt-5 hover:border-accent/60 transition-colors"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-bg flex items-center justify-center overflow-hidden">
-                    <img
-                      src={`https://cdn.simpleicons.org/${t.slug}/white`}
-                      alt={t.name}
-                      width={28}
-                      height={28}
-                      className="opacity-90 group-hover:opacity-100 transition-opacity"
-                      loading="lazy"
-                    />
+                  <div className="relative">
+                    <SkillRing level={t.level} color={t.color} size={76} />
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <img
+                        src={`https://cdn.simpleicons.org/${t.slug}/${t.color.replace('#','')}`}
+                        alt={t.name}
+                        width={22}
+                        height={22}
+                        className="opacity-90 group-hover:opacity-100 transition-opacity mt-[-18px]"
+                        loading="lazy"
+                        onError={(e) => { (e.target as HTMLImageElement).src = `https://cdn.simpleicons.org/${t.slug}/ffffff`; }}
+                      />
+                    </div>
                   </div>
-                  <div className="text-xs text-center font-medium text-white/85 group-hover:text-accent transition-colors">
+                  <div className="text-xs text-center font-medium text-white/85 group-hover:text-accent transition-colors leading-tight">
                     {t.name}
                   </div>
                 </motion.div>
