@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Wordmark } from "./Logo";
+import MobileMenu from "./MobileMenu";
 
 function useNow() {
   const [now, setNow] = useState<Date | null>(null);
@@ -22,37 +25,61 @@ export default function TopBar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-30 px-4 md:px-6 lg:px-8 py-4 flex items-center justify-between pointer-events-none">
+      {/* Left: Logo */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="pointer-events-auto"
       >
-        <Link href="/" className="flex items-center gap-2 group">
-          <span className="relative w-9 h-9 rounded-full bg-accent flex items-center justify-center text-black font-bold">
-            <span className="font-display text-sm">S</span>
-          </span>
-          <span className="hidden sm:block font-display tracking-tight text-sm">
-            samuel<span className="text-accent">.</span>dev
-          </span>
-        </Link>
+        <Wordmark />
       </motion.div>
 
+      {/* Center (desktop): mini profile chip */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="pointer-events-auto text-right text-xs text-muted leading-tight font-mono"
+        className="pointer-events-auto hidden md:flex items-center gap-2.5 absolute left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-full glass border border-line"
       >
-        {now ? (
-          <>
-            <div>{day}, {date}</div>
-            <div className="text-white/90">{time}</div>
-          </>
-        ) : (
-          <div className="opacity-0">--</div>
-        )}
+        <span className="relative w-7 h-7 rounded-full overflow-hidden border border-line">
+          <Image
+            src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=200&auto=format&fit=crop"
+            alt="Samuel Tesfachew"
+            fill
+            sizes="28px"
+            className="object-cover grayscale"
+          />
+        </span>
+        <span className="text-xs font-medium tracking-tight">
+          Samuel Tesfachew
+        </span>
+        <span className="hidden lg:flex relative w-1.5 h-1.5">
+          <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-70 animate-ping" />
+          <span className="relative inline-flex rounded-full w-1.5 h-1.5 bg-accent" />
+        </span>
       </motion.div>
+
+      {/* Right: time (desktop) + mobile menu */}
+      <div className="flex items-center gap-3 pointer-events-auto">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="hidden lg:block text-right text-xs text-muted leading-tight font-mono"
+        >
+          {now ? (
+            <>
+              <div>{day}, {date}</div>
+              <div className="text-white/90">{time}</div>
+            </>
+          ) : (
+            <div className="opacity-0">--</div>
+          )}
+        </motion.div>
+
+        <MobileMenu />
+      </div>
     </header>
   );
 }

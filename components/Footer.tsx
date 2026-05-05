@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Twitter, Mail, Send, ArrowUpRight } from "lucide-react";
+import { Linkedin, Send, ArrowUpRight, Instagram, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import { Mark } from "./Logo";
 
 export default function Footer() {
   const [q, setQ] = useState("");
@@ -66,14 +67,17 @@ export default function Footer() {
           </p>
           <div className="mt-5 flex items-center gap-2">
             {[
-              { Icon: Github, href: "#" },
-              { Icon: Linkedin, href: "#" },
-              { Icon: Twitter, href: "#" },
-              { Icon: Mail, href: "mailto:hello@samuel.dev" },
-            ].map(({ Icon, href }, i) => (
+              { Icon: MessageCircle, href: "https://wa.me/+251926836442", label: "WhatsApp" },
+              { Icon: Send, href: "https://t.me/stdgm", label: "Telegram" },
+              { Icon: Instagram, href: "https://www.instagram.com/invites/contact/?igsh=1wpp3r1jlzc8p&utm_content=raukzmz", label: "Instagram" },
+              { Icon: Linkedin, href: "http://www.linkedin.com/in/samuel-tesfachew", label: "LinkedIn" },
+            ].map(({ Icon, href, label }) => (
               <a
-                key={i}
+                key={label}
                 href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
                 className="w-9 h-9 rounded-full border border-line flex items-center justify-center text-white/70 hover:bg-accent hover:text-black hover:border-accent transition-colors"
               >
                 <Icon size={15} />

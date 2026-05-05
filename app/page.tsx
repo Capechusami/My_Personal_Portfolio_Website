@@ -11,14 +11,13 @@ import {
   Quote,
   ChevronLeft,
   ChevronRight,
-  Code2,
-  PenTool,
-  Layers,
 } from "lucide-react";
 import ProfileCard from "@/components/ProfileCard";
 import AwardBadge from "@/components/AwardBadge";
 import Ribbon from "@/components/Ribbon";
 import Counter from "@/components/Counter";
+import { services } from "@/lib/services";
+import { blogs } from "@/lib/blogs";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -34,60 +33,86 @@ const stats = [
   { n: 15, s: "+", l: "Satisfied Clients" },
 ];
 
-const services = [
-  {
-    icon: Layers,
-    title: "Custom WordPress Website Development",
-    delivery: "7-14 Days Delivery",
-    rating: "4.9 (10+ Reviews)",
-  },
-  {
-    icon: Code2,
-    title: "Full-Stack Web Application Development",
-    delivery: "10-20 Days Delivery",
-    rating: "4.9 (10+ Reviews)",
-  },
-  {
-    icon: PenTool,
-    title: "UI/UX Design for Websites and Apps",
-    delivery: "7-14 Days Delivery",
-    rating: "4.9 (10+ Reviews)",
-  },
-];
-
 const portfolio = [
   {
     id: "astuecsf-lms",
     title: "ASTUECSF Learning Management System",
     category: "Web Development",
     img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop",
+    href: "https://astuecsf.wuaze.com/",
+    external: true,
   },
   {
     id: "restaurant-website",
-    title: "Restaurant Website",
+    title: "Sami Coffee — Restaurant Website",
     category: "Web Development",
     img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop",
+    href: "https://samicoffee.wuaze.com/?i=1",
+    external: true,
   },
   {
     id: "car-selling-landing",
     title: "Modern Car Selling Website Landing Page UI Design",
     category: "UI/UX Design",
     img: "https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1200&auto=format&fit=crop",
+    href: "/portfolio",
+    external: false,
   },
   {
     id: "course-dashboard",
     title: "Online Course Dashboard UI Design",
     category: "UI/UX Design",
     img: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop",
+    href: "/portfolio",
+    external: false,
   },
 ];
 
-const skills = [
-  { name: "WordPress", level: 95 },
-  { name: "Elementor", level: 97 },
-  { name: "Figma", level: 85 },
-  { name: "React", level: 89 },
-  { name: "PHP", level: 75 },
+// Technology logos served from simple-icons CDN.
+// `slug` is the simple-icons slug; `c` is hex colour for branded fallback.
+type Tech = { name: string; slug: string };
+type SkillGroup = { category: string; items: Tech[] };
+
+const skillGroups: SkillGroup[] = [
+  {
+    category: "Frontend",
+    items: [
+      { name: "HTML5", slug: "html5" },
+      { name: "CSS3", slug: "css3" },
+      { name: "JavaScript", slug: "javascript" },
+      { name: "TypeScript", slug: "typescript" },
+      { name: "React", slug: "react" },
+      { name: "Next.js", slug: "nextdotjs" },
+      { name: "Tailwind CSS", slug: "tailwindcss" },
+    ],
+  },
+  {
+    category: "Backend",
+    items: [
+      { name: "Node.js", slug: "nodedotjs" },
+      { name: "Express", slug: "express" },
+      { name: "PHP", slug: "php" },
+      { name: "Python", slug: "python" },
+      { name: "PostgreSQL", slug: "postgresql" },
+    ],
+  },
+  {
+    category: "CMS & Design",
+    items: [
+      { name: "WordPress", slug: "wordpress" },
+      { name: "Elementor", slug: "elementor" },
+      { name: "Figma", slug: "figma" },
+    ],
+  },
+  {
+    category: "Tools",
+    items: [
+      { name: "Git", slug: "git" },
+      { name: "GitHub", slug: "github" },
+      { name: "Postman", slug: "postman" },
+      { name: "VS Code", slug: "visualstudiocode" },
+    ],
+  },
 ];
 
 const testimonials = [
@@ -100,7 +125,7 @@ const testimonials = [
   },
   {
     quote:
-      "Working with Samuel was an absolute pleasure. He rebuilt our website from the ground up with clean code, beautiful design, and outstanding performance. The site is now faster, fully responsive, and ranks better on search engines. His attention to detail and problem-solving skills are exceptional.",
+      "Working with Samuel was an absolute pleasure. He rebuilt our website from the ground up with clean code, beautiful design, and outstanding performance. The site is now faster, fully responsive, and ranks better on search engines.",
     name: "Ermiyase Weldeyohanes",
     role: "IT Manager",
     avatar: "https://i.pravatar.cc/120?img=12",
@@ -114,26 +139,7 @@ const testimonials = [
   },
 ];
 
-const blogs = [
-  {
-    id: "seo-modern-web-development",
-    title: "The Importance of SEO in Modern Web Development",
-    date: "November 27, 2025",
-    img: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?q=80&w=1200&auto=format&fit=crop",
-  },
-  {
-    id: "modern-web-design-brand-awareness",
-    title: "The Impact of Modern Web Design on Brand Awareness",
-    date: "November 27, 2025",
-    img: "https://images.unsplash.com/photo-1559028012-481c04fa702d?q=80&w=1200&auto=format&fit=crop",
-  },
-  {
-    id: "website-business-growth",
-    title: "How a Website Can Transform Your Business Growth",
-    date: "November 27, 2025",
-    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
-  },
-];
+const UPWORK_URL = "https://www.upwork.com/freelancers/~01fc38a8fe4cea92fd";
 
 /* ---------------- Page ---------------- */
 
@@ -158,7 +164,8 @@ function Hero() {
     <section className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-6 lg:gap-10">
       <ProfileCard />
 
-      <div className="relative flex flex-col justify-between min-h-[600px] lg:min-h-[680px] py-2 lg:py-4">
+      <div className="relative flex flex-col py-2 lg:py-4">
+        {/* Mini profile chip */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -168,30 +175,31 @@ function Hero() {
           <span className="relative w-10 h-10 rounded-full overflow-hidden border border-line">
             <Image
               src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=200&auto=format&fit=crop"
-              alt="Samuel"
+              alt="Samuel Tesfachew"
               fill
               sizes="40px"
               className="object-cover grayscale"
             />
           </span>
           <div className="text-sm leading-tight">
-            <div className="font-medium">Samuel</div>
+            <div className="font-medium">Samuel Tesfachew</div>
             <div className="text-muted text-xs">
-              Full-Stack & WordPress Developer
+              UI/UX Designer · Full-Stack &amp; WordPress Developer
             </div>
           </div>
         </motion.div>
 
-        <div className="relative mt-8 lg:mt-6">
+        {/* Headline */}
+        <div className="mt-8 lg:mt-6">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="font-display font-medium tracking-tight text-balance text-[40px] sm:text-5xl lg:text-[64px] xl:text-[72px] leading-[1.05]"
+            className="font-display font-medium tracking-tight text-balance text-[40px] sm:text-5xl lg:text-[60px] xl:text-[68px] leading-[1.05] lg:max-w-[78%]"
           >
-            Building <span className="highlight-pill">modern</span> websites{" "}
-            <br className="hidden sm:block" />
-            that <span className="highlight-pill">perform</span> &amp; convert.
+            Designing <span className="highlight-pill">crafted</span>{" "}
+            interfaces &amp; building{" "}
+            <span className="highlight-pill">fast</span> websites that convert.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -199,32 +207,37 @@ function Hero() {
             transition={{ duration: 0.7, delay: 0.35 }}
             className="mt-6 text-muted max-w-xl text-base"
           >
-            I&apos;m Samuel — I design responsive interfaces, develop fast-loading
-            full-stack solutions, and apply SEO best practices to boost
-            visibility for ambitious brands.
+            I&apos;m Samuel — a UI/UX designer and full-stack engineer with deep
+            WordPress expertise. I help startups and businesses ship beautiful,
+            high-performing digital products.
           </motion.p>
+        </div>
 
-          <div className="relative mt-6 lg:mt-2 lg:absolute lg:right-0 lg:bottom-[-30px] lg:w-[52%] pointer-events-none">
-            <div className="relative">
-              <Ribbon />
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.6,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="absolute right-[18%] top-[10%] animate-floaty"
-              >
-                <AwardBadge size={160} />
-              </motion.div>
+        {/* Ribbon graphic — placed BELOW headline, contained to right column */}
+        <div className="relative mt-10 hidden lg:block">
+          <div className="relative h-[180px] w-full pointer-events-none">
+            <div className="absolute inset-0 flex items-center justify-end">
+              <div className="relative w-[88%] max-w-[640px]">
+                <Ribbon />
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{
+                    duration: 0.8,
+                    delay: 0.6,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="absolute right-[10%] top-[14%] animate-floaty"
+                >
+                  <AwardBadge size={140} />
+                </motion.div>
+              </div>
             </div>
           </div>
         </div>
 
         {/* hero stats */}
-        <div className="mt-12 lg:mt-auto pt-10 relative z-10">
+        <div className="mt-10 lg:mt-8 relative z-10">
           <StatsRow />
         </div>
       </div>
@@ -264,9 +277,9 @@ function AboutSection() {
           About me
         </p>
         <h2 className="mt-3 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-balance">
-          Building Modern Websites That{" "}
-          <span className="highlight-pill">Perform</span>: Meet Your Full-Stack
-          &amp; WordPress Developer
+          A <span className="highlight-pill">UI/UX Designer</span> &amp;
+          Full-Stack Engineer who ships{" "}
+          <span className="highlight-pill">production</span>-grade work.
         </h2>
 
         <div className="mt-8">
@@ -280,22 +293,21 @@ function AboutSection() {
         className="space-y-5 text-muted leading-relaxed"
       >
         <p>
-          I am a dedicated <span className="text-white">Full-Stack Developer</span>,
-          WordPress expert, and UI/UX designer with years of hands-on experience
-          building modern, responsive, and high-performing websites. I&apos;ve
-          spent countless hours mastering the technologies, frameworks, and
-          design principles that power today&apos;s digital experiences,
-          helping businesses build strong and professional online identities.
-          My work focuses on clean code, thoughtful design, and SEO-optimized
-          structures that deliver real results.
+          I&apos;m a dedicated{" "}
+          <span className="text-white">UI/UX Designer</span>,{" "}
+          <span className="text-white">Full-Stack Developer</span>, and{" "}
+          <span className="text-white">WordPress expert</span> with hands-on
+          experience building modern, responsive, high-performing websites.
+          I&apos;ve spent years mastering the technologies, frameworks, and
+          design principles that power today&apos;s digital experiences —
+          helping businesses build strong online identities through clean code,
+          thoughtful design, and SEO-optimized structures.
         </p>
         <p>
-          By blending development expertise with user-centered design, I create
-          digital solutions that go far beyond traditional websites. Every
-          project I build is crafted with speed, usability, accessibility, and
-          long-term scalability in mind. My passion for seamless web
-          experiences is matched by my commitment to ongoing support — ensuring
-          every website stays optimized, secure, and ready to grow.
+          By blending engineering with user-centered design, I create digital
+          solutions that go far beyond traditional websites. Every project is
+          crafted with speed, usability, accessibility, and long-term
+          scalability in mind.
         </p>
         <Link
           href="/about"
@@ -315,6 +327,7 @@ function AboutSection() {
 /* ---------------- Services ---------------- */
 
 function ServicesSection() {
+  const featured = services.slice(0, 3);
   return (
     <section id="services">
       <SectionHeader
@@ -329,49 +342,61 @@ function ServicesSection() {
       />
 
       <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {services.map((s, i) => (
+        {featured.map((s, i) => (
           <motion.article
-            key={s.title}
+            key={s.slug}
             {...fadeUp}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             whileHover={{ y: -4 }}
-            className="group bg-panel border border-line rounded-2xl p-6 hover:border-accent/60 transition-colors"
+            className="group bg-panel border border-line rounded-2xl overflow-hidden hover:border-accent/60 transition-colors flex flex-col"
           >
-            <div className="flex items-start justify-between">
-              <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-black transition-colors">
+            <Link
+              href={`/services/${s.slug}`}
+              className="relative block aspect-[16/10] overflow-hidden"
+            >
+              <Image
+                src={s.banner}
+                alt={s.title}
+                fill
+                sizes="(max-width:1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/40 to-transparent" />
+              <div className="absolute top-3 left-3 w-11 h-11 rounded-xl bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center text-accent">
                 <s.icon size={20} />
               </div>
-              <ArrowUpRight
-                size={18}
-                className="text-muted group-hover:text-accent group-hover:rotate-45 transition-all"
-              />
-            </div>
-            <h3 className="mt-5 font-display text-lg leading-snug min-h-[3.5rem]">
-              {s.title}
-            </h3>
-            <div className="mt-5 pt-5 border-t border-line space-y-2 text-xs text-muted">
-              <div className="flex items-center gap-2">
-                <Clock size={13} className="text-accent" /> {s.delivery}
+              <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-accent text-black flex items-center justify-center opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
+                <ArrowUpRight size={16} />
               </div>
-              <div className="flex items-center gap-2">
-                <span className="flex items-center gap-0.5 text-accent">
-                  {Array.from({ length: 5 }).map((_, k) => (
-                    <Star key={k} size={12} fill="currentColor" />
-                  ))}
-                </span>
-                {s.rating}
-              </div>
-            </div>
-            <Link
-              href="/services"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent group/link"
-            >
-              See Details
-              <ArrowUpRight
-                size={14}
-                className="group-hover/link:rotate-45 transition-transform"
-              />
             </Link>
+            <div className="p-6 flex-1 flex flex-col">
+              <h3 className="font-display text-lg leading-snug min-h-[3rem]">
+                {s.title}
+              </h3>
+              <div className="mt-5 pt-5 border-t border-line space-y-2 text-xs text-muted">
+                <div className="flex items-center gap-2">
+                  <Clock size={13} className="text-accent" /> {s.delivery}
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="flex items-center gap-0.5 text-accent">
+                    {Array.from({ length: 5 }).map((_, k) => (
+                      <Star key={k} size={12} fill="currentColor" />
+                    ))}
+                  </span>
+                  {s.rating}
+                </div>
+              </div>
+              <Link
+                href={`/services/${s.slug}`}
+                className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent group/link self-start"
+              >
+                See Details
+                <ArrowUpRight
+                  size={14}
+                  className="group-hover/link:rotate-45 transition-transform"
+                />
+              </Link>
+            </div>
           </motion.article>
         ))}
       </div>
@@ -414,39 +439,44 @@ function PortfolioSection() {
       </div>
 
       <motion.div layout className="mt-8 grid sm:grid-cols-2 gap-5">
-        {list.map((p, i) => (
-          <motion.article
-            key={p.id}
-            layout
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: i * 0.06 }}
-            whileHover={{ y: -4 }}
-            className="group relative rounded-2xl overflow-hidden border border-line bg-panel"
-          >
-            <Link href={`/portfolio/${p.id}`}>
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={p.img}
-                  alt={p.title}
-                  fill
-                  sizes="(max-width:1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                <span className="absolute top-3 left-3 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 backdrop-blur border border-white/10 text-accent">
-                  {p.category}
-                </span>
-                <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-accent text-black flex items-center justify-center opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
-                  <ArrowUpRight size={16} />
+        {list.map((p, i) => {
+          const linkProps = p.external
+            ? { href: p.href, target: "_blank", rel: "noopener noreferrer" }
+            : { href: p.href };
+          return (
+            <motion.article
+              key={p.id}
+              layout
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
+              whileHover={{ y: -4 }}
+              className="group relative rounded-2xl overflow-hidden border border-line bg-panel"
+            >
+              <Link {...linkProps}>
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image
+                    src={p.img}
+                    alt={p.title}
+                    fill
+                    sizes="(max-width:1024px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                  <span className="absolute top-3 left-3 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 backdrop-blur border border-white/10 text-accent">
+                    {p.category}
+                  </span>
+                  <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-accent text-black flex items-center justify-center opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
+                    <ArrowUpRight size={16} />
+                  </div>
+                  <h3 className="absolute left-5 right-5 bottom-4 font-display text-xl leading-snug">
+                    {p.title}
+                  </h3>
                 </div>
-                <h3 className="absolute left-5 right-5 bottom-4 font-display text-xl leading-snug">
-                  {p.title}
-                </h3>
-              </div>
-            </Link>
-          </motion.article>
-        ))}
+              </Link>
+            </motion.article>
+          );
+        })}
       </motion.div>
     </section>
   );
@@ -456,50 +486,60 @@ function PortfolioSection() {
 
 function SkillsSection() {
   return (
-    <section id="skills" className="grid lg:grid-cols-[1fr_1.4fr] gap-12 items-start">
-      <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
-        <p className="text-accent text-xs uppercase tracking-[0.25em]">
-          My Skills
-        </p>
-        <h2 className="mt-3 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-balance">
-          Tools &amp; technologies I work with{" "}
-          <span className="highlight-pill">daily</span>.
-        </h2>
-        <p className="mt-5 text-muted">
-          A balanced stack across design, frontend, backend, and CMS — chosen
-          for speed, scalability, and developer experience.
-        </p>
-      </motion.div>
+    <section id="skills">
+      <SectionHeader
+        eyebrow="My Skills"
+        title={
+          <>
+            Tools &amp; technologies I work with{" "}
+            <span className="highlight-pill">daily</span>.
+          </>
+        }
+      />
+      <p className="mt-4 text-muted max-w-2xl">
+        A balanced stack across design, frontend, backend, CMS, and tools —
+        chosen for speed, scalability, and developer experience.
+      </p>
 
-      <div className="space-y-5">
-        {skills.map((s, i) => (
+      <div className="mt-10 space-y-10">
+        {skillGroups.map((g, gi) => (
           <motion.div
-            key={s.name}
+            key={g.category}
             {...fadeUp}
-            transition={{ duration: 0.5, delay: i * 0.07 }}
+            transition={{ duration: 0.5, delay: gi * 0.05 }}
           >
-            <div className="flex justify-between text-sm mb-2">
-              <span className="font-medium">{s.name}</span>
-              <span className="text-muted">
-                <Counter to={s.level} suffix="%" />
-              </span>
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-px bg-accent" />
+              <h3 className="text-sm uppercase tracking-[0.25em] text-white/90">
+                {g.category}
+              </h3>
             </div>
-            <div className="h-2 rounded-full bg-line overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                whileInView={{ width: `${s.level}%` }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 1.2,
-                  delay: i * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="h-full bg-gradient-to-r from-accent to-accent-soft"
-                style={{
-                  background:
-                    "linear-gradient(90deg, #36F082 0%, #22E06A 100%)",
-                }}
-              />
+            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+              {g.items.map((t, i) => (
+                <motion.div
+                  key={t.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.04 }}
+                  whileHover={{ y: -4, scale: 1.04 }}
+                  className="group flex flex-col items-center gap-3 bg-panel border border-line rounded-2xl p-4 hover:border-accent/60 hover:bg-accent/[0.04] transition-colors"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-bg flex items-center justify-center overflow-hidden">
+                    <img
+                      src={`https://cdn.simpleicons.org/${t.slug}/white`}
+                      alt={t.name}
+                      width={28}
+                      height={28}
+                      className="opacity-90 group-hover:opacity-100 transition-opacity"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="text-xs text-center font-medium text-white/85 group-hover:text-accent transition-colors">
+                    {t.name}
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
         ))}
@@ -626,16 +666,16 @@ function BlogSection() {
       <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {blogs.map((b, i) => (
           <motion.article
-            key={b.id}
+            key={b.slug}
             {...fadeUp}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             whileHover={{ y: -4 }}
             className="group bg-panel border border-line rounded-2xl overflow-hidden"
           >
-            <Link href={`/blogs/${b.id}`}>
+            <Link href={`/blogs/${b.slug}`}>
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
-                  src={b.img}
+                  src={b.cover}
                   alt={b.title}
                   fill
                   sizes="(max-width:1024px) 100vw, 33vw"

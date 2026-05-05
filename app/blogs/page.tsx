@@ -5,52 +5,10 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Clock } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-
-const posts = [
-  {
-    id: "design-systems-that-scale",
-    title: "Design systems that scale beyond the launch",
-    excerpt:
-      "Why most design systems die after 6 months — and the lightweight rituals that keep them alive.",
-    tag: "Design",
-    read: "7 min",
-    date: "Aug 14, 2025",
-    img: "https://images.unsplash.com/photo-1561070791-2526d30994b8?q=80&w=1200&auto=format&fit=crop",
-  },
-  {
-    id: "next-app-router-real-talk",
-    title: "Next.js App Router: real-world patterns I actually ship",
-    excerpt:
-      "Server components, streaming, and the small mistakes that cost you a weekend.",
-    tag: "Engineering",
-    read: "10 min",
-    date: "Jul 02, 2025",
-    img: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
-  },
-  {
-    id: "motion-on-the-web",
-    title: "Motion that earns its place on the web",
-    excerpt:
-      "A framework for choosing between micro-interaction, transition, and ambient motion.",
-    tag: "Motion",
-    read: "5 min",
-    date: "May 21, 2025",
-    img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop",
-  },
-  {
-    id: "freelance-pricing",
-    title: "Pricing freelance design without losing your mind",
-    excerpt:
-      "A simple model I use to quote projects, retainers, and sprints — without spreadsheets.",
-    tag: "Business",
-    read: "6 min",
-    date: "Apr 09, 2025",
-    img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200&auto=format&fit=crop",
-  },
-];
+import { blogs } from "@/lib/blogs";
 
 export default function BlogsPage() {
-  const [featured, ...rest] = posts;
+  const [featured, ...rest] = blogs;
   return (
     <section className="max-w-[1320px] mx-auto pb-20">
       <PageHeader
@@ -71,9 +29,12 @@ export default function BlogsPage() {
         transition={{ duration: 0.6 }}
         className="mt-12 grid lg:grid-cols-2 gap-6 bg-panel border border-line rounded-2xl overflow-hidden group"
       >
-        <Link href={`/blogs/${featured.id}`} className="relative block aspect-[16/11] lg:aspect-auto">
+        <Link
+          href={`/blogs/${featured.slug}`}
+          className="relative block aspect-[16/11] lg:aspect-auto lg:min-h-[360px]"
+        >
           <Image
-            src={featured.img}
+            src={featured.cover}
             alt={featured.title}
             fill
             sizes="(max-width:1024px) 100vw, 50vw"
@@ -96,11 +57,14 @@ export default function BlogsPage() {
           </h2>
           <p className="mt-3 text-muted">{featured.excerpt}</p>
           <Link
-            href={`/blogs/${featured.id}`}
-            className="mt-6 inline-flex items-center gap-2 text-accent group"
+            href={`/blogs/${featured.slug}`}
+            className="mt-6 inline-flex items-center gap-2 text-accent group/link"
           >
             Read article
-            <ArrowUpRight size={16} className="group-hover:rotate-45 transition-transform" />
+            <ArrowUpRight
+              size={16}
+              className="group-hover/link:rotate-45 transition-transform"
+            />
           </Link>
         </div>
       </motion.article>
@@ -109,7 +73,7 @@ export default function BlogsPage() {
       <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {rest.map((p, i) => (
           <motion.article
-            key={p.id}
+            key={p.slug}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -117,10 +81,10 @@ export default function BlogsPage() {
             whileHover={{ y: -4 }}
             className="group bg-panel border border-line rounded-2xl overflow-hidden"
           >
-            <Link href={`/blogs/${p.id}`}>
+            <Link href={`/blogs/${p.slug}`}>
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
-                  src={p.img}
+                  src={p.cover}
                   alt={p.title}
                   fill
                   sizes="(max-width:1024px) 100vw, 33vw"
