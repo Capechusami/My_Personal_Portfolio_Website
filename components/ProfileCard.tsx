@@ -69,7 +69,7 @@ export default function ProfileCard() {
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ y: -2, scale: 1.05 }}
-              className="w-9 h-9 rounded-full bg-white/10 backdrop-blur border border-white/15 flex items-center justify-center text-white hover:bg-accent hover:text-black hover:border-accent transition-colors"
+              className="w-9 h-9 rounded-full bg-black/70 backdrop-blur ring-1 ring-white/20 shadow-lg shadow-black/40 flex items-center justify-center text-accent hover:bg-accent hover:text-black hover:ring-accent transition-colors"
               aria-label={label}
             >
               <Icon size={15} />

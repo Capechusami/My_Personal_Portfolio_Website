@@ -145,21 +145,21 @@ export default function AboutPage() {
 
 function Hero() {
   return (
-    <div className="grid lg:grid-cols-[420px_1fr] gap-8 lg:gap-12 items-start">
+    <div className="grid lg:grid-cols-[420px_1fr] gap-8 lg:gap-12 items-stretch">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative bg-panel rounded-[28px] border border-line p-3 overflow-hidden"
+        className="relative bg-panel rounded-[28px] border border-line p-3 overflow-hidden h-full flex flex-col"
       >
-        <div className="relative aspect-[4/5] rounded-[22px] overflow-hidden">
+        <div className="relative rounded-[22px] overflow-hidden flex-1 min-h-[480px]">
           <Image
-            src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=1200&auto=format&fit=crop"
-            alt="Samuel"
+            src="/profile.jpg"
+            alt="Samuel Tesfachew"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 420px"
-            className="object-cover grayscale contrast-[1.05]"
+            className="object-cover grayscale contrast-[1.05] brightness-[0.9]"
           />
           <div className="absolute top-3 left-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs bg-black/50 backdrop-blur border border-white/10">
             <span className="relative flex w-2 h-2">
