@@ -463,7 +463,7 @@ const skillGroupsFull: SkillGroupFull[] = [
     category: "Backend",
     items: [
       { name: "Node.js", slug: "nodedotjs", color: "#339933", level: 82, iconUrl: devicon("nodejs") },
-      { name: "Express", slug: "express", color: "#FFFFFF", level: 80, iconUrl: devicon("express") },
+      { name: "Express", slug: "express", color: "#FFFFFF", level: 80, iconUrl: "https://cdn.simpleicons.org/express/FFFFFF" },
       { name: "PHP", slug: "php", color: "#777BB4", level: 78, iconUrl: devicon("php") },
       { name: "Python", slug: "python", color: "#3776AB", level: 72, iconUrl: devicon("python") },
       { name: "PostgreSQL", slug: "postgresql", color: "#4169E1", level: 75, iconUrl: devicon("postgresql") },
@@ -472,7 +472,7 @@ const skillGroupsFull: SkillGroupFull[] = [
   {
     category: "CMS & Design",
     items: [
-      { name: "WordPress", slug: "wordpress", color: "#21759B", level: 96, iconUrl: devicon("wordpress") },
+      { name: "WordPress", slug: "wordpress", color: "#3FB1F3", level: 96, iconUrl: "https://cdn.simpleicons.org/wordpress/3FB1F3" },
       { name: "Elementor", slug: "elementor", color: "#92003B", level: 94 },
       { name: "Figma", slug: "figma", color: "#F24E1E", level: 88, iconUrl: devicon("figma") },
     ],
@@ -481,7 +481,7 @@ const skillGroupsFull: SkillGroupFull[] = [
     category: "Tools",
     items: [
       { name: "Git", slug: "git", color: "#F05032", level: 85, iconUrl: devicon("git") },
-      { name: "GitHub", slug: "github", color: "#FFFFFF", level: 88, iconUrl: devicon("github") },
+      { name: "GitHub", slug: "github", color: "#FFFFFF", level: 88, iconUrl: "https://cdn.simpleicons.org/github/FFFFFF" },
       { name: "Postman", slug: "postman", color: "#FF6C37", level: 80 },
       { name: "VS Code", slug: "visualstudiocode", color: "#007ACC", level: 90, iconUrl: devicon("vscode") },
     ],
