@@ -25,21 +25,29 @@ const fadeUp = {
 
 const personal = [
   ["Full Name", "Samuel Tesfachew"],
-  ["Age", "21 Years"],
+  ["Age", "22 Years"],
   ["Nationality", "Ethiopian"],
   ["Freelance", "Available", true],
   ["Address", "Addis Ababa"],
   ["Phone", "+251 926 836 442"],
   ["Email", "sami.bachiti@gmail.com"],
-  ["Languages", "English, Amharic"],
+  ["Languages", "English, Amharic, Italian"],
 ] as const;
 
+// Top skills shown as animated circular rings (same design as landing page,
+// but laid out as a single horizontal grid emphasising the strongest stack).
+const devicon = (name: string, variant = "original") =>
+  `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-${variant}.svg`;
+
 const skills = [
-  { name: "WordPress", level: 95 },
-  { name: "Elementor", level: 97 },
-  { name: "Figma", level: 85 },
-  { name: "React", level: 89 },
-  { name: "PHP", level: 75 },
+  { name: "WordPress", level: 95, color: "#3FB1F3", iconUrl: "https://cdn.simpleicons.org/wordpress/3FB1F3" },
+  { name: "Elementor", level: 97, color: "#92003B", iconUrl: "https://cdn.simpleicons.org/elementor/E5286B" },
+  { name: "Figma", level: 85, color: "#F24E1E", iconUrl: devicon("figma") },
+  { name: "React", level: 89, color: "#61DAFB", iconUrl: devicon("react") },
+  { name: "Next.js", level: 88, color: "#FFFFFF", iconUrl: devicon("nextjs") },
+  { name: "Tailwind", level: 92, color: "#06B6D4", iconUrl: devicon("tailwindcss") },
+  { name: "TypeScript", level: 85, color: "#3178C6", iconUrl: devicon("typescript") },
+  { name: "PHP", level: 75, color: "#777BB4", iconUrl: devicon("php") },
 ];
 
 const experience = [
@@ -49,6 +57,7 @@ const experience = [
     period: "May 20, 2025 — Present",
     desc: "Experienced in building responsive, fast, and SEO-friendly WordPress websites. Skilled in custom themes, plugin integration, and creating seamless user experiences that support business growth.",
     cert: true,
+    url: "https://drive.google.com/file/d/1LKBhCVSmXEzHjkfSXkEjh9mJgKb1Pljx/view?usp=sharing",
   },
   {
     company: "XOKA IT Solution",
@@ -56,6 +65,7 @@ const experience = [
     period: "Jun 30 — Sept 6, 2025",
     desc: "Proficient in developing dynamic, scalable web applications using modern technologies. Experienced in both front-end and back-end development, building responsive interfaces, and ensuring seamless performance across platforms.",
     cert: true,
+    url: "https://drive.google.com/file/d/1FkEza3wUQnJy-6nCjaEQ9juP2XJgBzMa/view?usp=sharing",
   },
   {
     company: "Freelance",
@@ -63,6 +73,7 @@ const experience = [
     period: "2024 — Present",
     desc: "Building custom WordPress sites and full-stack web applications for clients worldwide. Focus on clean code, performance optimization, SEO, and ongoing support to help businesses grow online.",
     cert: false,
+    url: "",
   },
 ];
 
@@ -80,31 +91,43 @@ const certificates = [
     issuer: "Coursera",
     title: "Introduction to HTML, CSS & JavaScript",
     desc: "A strong foundation in front-end web development — building structured pages, styling responsive layouts, and adding interactivity with JavaScript.",
+    url: "https://www.coursera.org/account/accomplishments/verify/BCDVZA01630O",
+  },
+  {
+    issuer: "IBM · Coursera",
+    title: "Developing Front-End Apps with React",
+    desc: "Component-driven development with React, hooks, state management, and building production-ready single-page applications.",
+    url: "https://www.coursera.org/account/accomplishments/verify/S85IYLCZ3YCI",
   },
   {
     issuer: "Udemy",
     title: "Advanced WordPress Course for Professionals",
     desc: "In-depth knowledge of custom theme and plugin development, responsive design, optimization, and SEO best practices.",
+    url: "https://www.udemy.com/certificate/UC-bd4734d4-f6bd-494b-9b50-28ff8ed618ce/",
   },
   {
     issuer: "Udemy",
     title: "Complete WordPress Website Developer Course",
     desc: "Mastered full WordPress site creation — installation to deployment, theme customization, plugin integration, and responsive design.",
+    url: "https://www.udemy.com/certificate/UC-e7b6890c-28d9-4125-825c-a1128666a9bb/",
   },
   {
     issuer: "Udemy",
     title: "Foundation of Web Development: CSS, Bootstrap, JS, React",
     desc: "Hands-on experience with CSS, Bootstrap, JavaScript, and React — building responsive, interactive, and modern web interfaces.",
+    url: "https://www.udemy.com/certificate/UC-29405413-21da-4568-b078-88d9cbbc7801/",
   },
   {
     issuer: "Udemy",
     title: "UI/UX with Figma and Adobe XD",
     desc: "Wireframing, prototyping, and interface design fundamentals — creating intuitive, user-centered digital experiences.",
+    url: "https://www.udemy.com/certificate/UC-1101088e-8b77-462c-b075-d67dec11612b/",
   },
   {
     issuer: "Udacity",
     title: "Programming Fundamentals",
     desc: "Algorithms, data structures, and problem-solving fundamentals — the logic behind efficient and scalable software.",
+    url: "",
   },
 ];
 
@@ -251,41 +274,91 @@ function Hero() {
 
 /* ---------------- Skills ---------------- */
 
+function SkillRing({
+  level,
+  color,
+  size = 110,
+}: {
+  level: number;
+  color: string;
+  size?: number;
+}) {
+  const r = (size - 10) / 2;
+  const circ = 2 * Math.PI * r;
+  const dash = (level / 100) * circ;
+  return (
+    <motion.svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      initial={{ opacity: 0, scale: 0.7 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="absolute inset-0"
+    >
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#1e2920" strokeWidth={4} />
+      <motion.circle
+        cx={size / 2}
+        cy={size / 2}
+        r={r}
+        fill="none"
+        stroke={color}
+        strokeWidth={4}
+        strokeLinecap="round"
+        strokeDasharray={`${circ}`}
+        initial={{ strokeDashoffset: circ }}
+        whileInView={{ strokeDashoffset: circ - dash }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.4, ease: "easeOut", delay: 0.2 }}
+        style={{ transform: "rotate(-90deg)", transformOrigin: "center" }}
+      />
+    </motion.svg>
+  );
+}
+
 function SkillsSection() {
   return (
-    <div className="grid lg:grid-cols-[1fr_1.4fr] gap-12 items-start">
-      <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
-        <p className="text-accent text-xs uppercase tracking-[0.25em]">
-          My Skills
-        </p>
-        <h2 className="mt-3 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-balance">
-          Tools I work with{" "}
-          <span className="highlight-pill">every day</span>.
+    <div>
+      <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="max-w-3xl">
+        <p className="text-accent text-xs uppercase tracking-[0.25em]">My Skills</p>
+        <h2 className="mt-3 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.25] text-balance">
+          Tools I work with <span className="highlight-pill">every day</span>.
         </h2>
-        <p className="mt-5 text-muted">
-          A balanced stack across design, frontend, backend, and CMS — chosen
-          for speed, scalability, and developer experience.
+        <p className="mt-5 text-muted leading-relaxed text-base">
+          My strongest stack — chosen for speed, scalability, and a polished
+          developer experience. Same technologies featured on the home page,
+          here zoomed in on the ones I use most.
         </p>
       </motion.div>
 
-      <div className="space-y-5">
+      <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
         {skills.map((s, i) => (
-          <motion.div key={s.name} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.07 }}>
-            <div className="flex justify-between text-sm mb-2">
-              <span className="font-medium">{s.name}</span>
-              <span className="text-muted">
-                <Counter to={s.level} suffix="%" />
-              </span>
-            </div>
-            <div className="h-2 rounded-full bg-line overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                whileInView={{ width: `${s.level}%` }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full"
-                style={{ background: "linear-gradient(90deg, #36F082 0%, #22E06A 100%)" }}
+          <motion.div
+            key={s.name}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: i * 0.05 }}
+            whileHover={{ y: -4 }}
+            className="group relative bg-panel border border-line rounded-2xl p-5 hover:border-accent/60 transition-colors flex items-center gap-4"
+          >
+            <div className="relative w-[110px] h-[110px] flex-shrink-0 flex items-center justify-center">
+              <SkillRing level={s.level} color={s.color} size={110} />
+              <img
+                src={s.iconUrl}
+                alt={s.name}
+                width={42}
+                height={42}
+                loading="lazy"
+                className="relative z-10 group-hover:scale-110 transition-transform duration-300"
               />
+            </div>
+            <div className="min-w-0">
+              <div className="font-display text-base leading-tight">{s.name}</div>
+              <div className="text-xs text-muted mt-1">
+                <Counter to={s.level} suffix="%" /> proficiency
+              </div>
             </div>
           </motion.div>
         ))}
@@ -329,8 +402,13 @@ function ExperienceSection() {
             </div>
             <p className="mt-3 text-xs text-muted">{e.period}</p>
             <p className="mt-4 text-sm text-muted leading-relaxed">{e.desc}</p>
-            {e.cert && (
-              <a href="#" className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent group/link self-start">
+            {e.cert && e.url && (
+              <a
+                href={e.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent group/link self-start"
+              >
                 View Certificate
                 <ArrowUpRight size={14} className="group-hover/link:rotate-45 transition-transform" />
               </a>
@@ -424,10 +502,21 @@ function EducationSection() {
                   </div>
                   <h3 className="mt-4 font-display text-base leading-snug">{c.title}</h3>
                   <p className="mt-3 text-sm text-muted leading-relaxed line-clamp-4">{c.desc}</p>
-                  <a href="#" className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent group/link self-start">
-                    View Certificate
-                    <ArrowUpRight size={14} className="group-hover/link:rotate-45 transition-transform" />
-                  </a>
+                  {c.url ? (
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent group/link self-start"
+                    >
+                      View Certificate
+                      <ArrowUpRight size={14} className="group-hover/link:rotate-45 transition-transform" />
+                    </a>
+                  ) : (
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm text-muted/70 self-start">
+                      Certificate on file
+                    </span>
+                  )}
                 </motion.article>
               ))}
             </motion.div>

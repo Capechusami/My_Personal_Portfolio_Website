@@ -18,6 +18,7 @@ import Ribbon from "@/components/Ribbon";
 import Counter from "@/components/Counter";
 import { services } from "@/lib/services";
 import { blogs } from "@/lib/blogs";
+import { portfolio } from "@/lib/portfolio";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -31,41 +32,6 @@ const stats = [
   { n: 2, s: "+", l: "Years of Experience", pad: 2 },
   { n: 10, s: "+", l: "Projects Completed" },
   { n: 15, s: "+", l: "Satisfied Clients" },
-];
-
-const portfolio = [
-  {
-    id: "astuecsf-lms",
-    title: "ASTUECSF Learning Management System",
-    category: "Web Development",
-    img: "/portfolio/astuecsf-lms.png",
-    href: "https://astuecsf.wuaze.com/",
-    external: true,
-  },
-  {
-    id: "restaurant-website",
-    title: "Sami Coffee — Restaurant Website",
-    category: "Web Development",
-    img: "/portfolio/sami-coffee.png",
-    href: "https://samicoffee.wuaze.com/?i=1",
-    external: true,
-  },
-  {
-    id: "car-selling-landing",
-    title: "Modern Car Selling Website Landing Page UI Design",
-    category: "UI/UX Design",
-    img: "/portfolio/car-selling.png",
-    href: "/portfolio",
-    external: false,
-  },
-  {
-    id: "course-dashboard",
-    title: "Online Course Dashboard UI Design",
-    category: "UI/UX Design",
-    img: "/portfolio/course-dashboard.png",
-    href: "/portfolio",
-    external: false,
-  },
 ];
 
 
@@ -363,7 +329,7 @@ function ServicesSection() {
 
 function PortfolioSection() {
   const [filter, setFilter] = useState<"All" | "Web Development" | "UI/UX Design">("All");
-  const list = filter === "All" ? portfolio : portfolio.filter((p) => p.category === filter);
+  const list = (filter === "All" ? portfolio : portfolio.filter((p) => p.category === filter)).slice(0, 4);
 
   return (
     <section id="portfolio">

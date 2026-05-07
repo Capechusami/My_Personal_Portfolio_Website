@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, MapPin, Phone, Check } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, Check, Linkedin, Github, Send } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 
 export default function ContactPage() {
@@ -38,27 +38,26 @@ export default function ContactPage() {
         description="Have a project in mind, a question, or just want to say hi? Drop a message below."
       />
 
-      <div className="mt-12 grid lg:grid-cols-[1fr_420px] gap-8">
+      <div className="mt-12 grid lg:grid-cols-[1fr_420px] gap-8 items-stretch">
         <motion.form
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           onSubmit={onSubmit}
-          className="bg-panel border border-line rounded-2xl p-6 md:p-8 space-y-5"
+          className="bg-panel border border-line rounded-2xl p-6 md:p-8 flex flex-col gap-5 h-full"
         >
           <div className="grid sm:grid-cols-2 gap-5">
             <Field label="Your name" value={form.name} onChange={(v) => update("name", v)} required />
             <Field label="Email" type="email" value={form.email} onChange={(v) => update("email", v)} required />
           </div>
           <Field label="Subject" value={form.subject} onChange={(v) => update("subject", v)} />
-          <div>
+          <div className="flex flex-col flex-1 min-h-[180px]">
             <label className="text-xs uppercase tracking-wider text-muted">Message</label>
             <textarea
               required
               value={form.message}
               onChange={(e) => update("message", e.target.value)}
-              rows={6}
-              className="mt-2 w-full bg-bg border border-line rounded-xl p-4 text-sm focus:outline-none focus:border-accent transition-colors resize-none"
+              className="mt-2 w-full flex-1 bg-bg border border-line rounded-xl p-4 text-sm focus:outline-none focus:border-accent transition-colors resize-none"
               placeholder="Tell me about your project, timeline, and budget…"
             />
           </div>
@@ -85,19 +84,37 @@ export default function ContactPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="space-y-4"
+          className="flex flex-col gap-4"
         >
-          <InfoCard icon={Mail} title="Email" value="hello@isak.dev" href="mailto:hello@isak.dev" />
-          <InfoCard icon={Phone} title="Phone" value="+1 (415) 555-0142" href="tel:+14155550142" />
-          <InfoCard icon={MapPin} title="Location" value="Cupertino, CA" />
+          <InfoCard
+            icon={Mail}
+            title="Email"
+            value="sami.bachiti@gmail.com"
+            href="mailto:sami.bachiti@gmail.com"
+          />
+          <InfoCard
+            icon={Phone}
+            title="Phone"
+            value="(+251) 926 836 442"
+            href="tel:+251926836442"
+          />
+          <InfoCard
+            icon={MapPin}
+            title="Location"
+            value="Addis Ababa, Ethiopia"
+          />
 
-          <div className="bg-panel border border-line rounded-2xl p-6">
-            <h4 className="font-display text-lg">Working hours</h4>
-            <ul className="mt-3 text-sm space-y-1.5 text-muted">
-              <li className="flex justify-between"><span>Mon — Fri</span><span className="text-white/90">9:00 — 18:00</span></li>
-              <li className="flex justify-between"><span>Saturday</span><span className="text-white/90">10:00 — 14:00</span></li>
-              <li className="flex justify-between"><span>Sunday</span><span className="text-accent">Closed</span></li>
-            </ul>
+          <div className="bg-panel border border-line rounded-2xl p-6 flex-1">
+            <h4 className="font-display text-lg">Connect with me</h4>
+            <p className="mt-2 text-sm text-muted leading-relaxed">
+              Prefer a different channel? Reach out anywhere — I usually reply
+              within a day.
+            </p>
+            <div className="mt-5 grid grid-cols-3 gap-3">
+              <SocialPill icon={Linkedin} label="LinkedIn" href="https://www.linkedin.com/in/samuel-tesfachew-29ba62288/" />
+              <SocialPill icon={Github} label="GitHub" href="https://github.com/Capechusami" />
+              <SocialPill icon={Send} label="Telegram" href="https://t.me/Capechusami" />
+            </div>
           </div>
         </motion.aside>
       </div>
@@ -148,11 +165,33 @@ function InfoCard({
       <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
         <Icon size={18} />
       </div>
-      <div>
+      <div className="min-w-0">
         <div className="text-xs text-muted">{title}</div>
-        <div className="font-medium">{value}</div>
+        <div className="font-medium truncate">{value}</div>
       </div>
     </div>
   );
   return href ? <a href={href}>{content}</a> : content;
+}
+
+function SocialPill({
+  icon: Icon,
+  label,
+  href,
+}: {
+  icon: any;
+  label: string;
+  href: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex flex-col items-center gap-1.5 py-3 rounded-xl border border-line bg-bg hover:border-accent hover:text-accent transition-colors"
+    >
+      <Icon size={16} className="text-accent" />
+      <span className="text-[11px] text-muted group-hover:text-accent transition-colors">{label}</span>
+    </a>
+  );
 }

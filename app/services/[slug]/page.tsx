@@ -11,7 +11,6 @@ import {
   Check,
   Clock,
   Star,
-  DollarSign,
   Zap,
   Plus,
   Minus,
@@ -88,13 +87,6 @@ export default function ServiceDetailPage() {
               </span>
               <span className="text-muted">Rating</span>
               <span className="ml-auto font-medium">{service.rating}</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
-                <DollarSign size={15} />
-              </span>
-              <span className="text-muted">Starting at</span>
-              <span className="ml-auto font-medium">{service.startingPrice}</span>
             </li>
           </ul>
 

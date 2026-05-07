@@ -16,7 +16,6 @@ export type Service = {
   banner: string;
   delivery: string;
   rating: string;
-  startingPrice: string;
   description: string[];
   deliverables: string[];
   process: { title: string; desc: string }[];
@@ -35,7 +34,6 @@ export const services: Service[] = [
       "https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1600&auto=format&fit=crop",
     delivery: "7-14 Days Delivery",
     rating: "4.9 (10+ Reviews)",
-    startingPrice: "$450",
     description: [
       "I build custom WordPress websites that load fast, rank well, and are easy for your team to update. Whether you need a marketing site, a blog, or a full multi-page business site, I deliver clean code, polished design, and a CMS your editors will actually enjoy using.",
       "Every site comes optimized out of the box — Core Web Vitals, on-page SEO, accessibility, and mobile responsiveness are baked in, not bolted on.",
@@ -70,7 +68,6 @@ export const services: Service[] = [
       "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1600&auto=format&fit=crop",
     delivery: "10-20 Days Delivery",
     rating: "4.9 (10+ Reviews)",
-    startingPrice: "$1,200",
     description: [
       "From SaaS dashboards to internal tools and customer portals — I architect and build full-stack web applications using modern, type-safe stacks. The result is a product that scales, ships fast, and is a joy for your engineering team to extend.",
       "I handle everything from auth, database modeling, and API design to deployment, monitoring, and CI/CD — you get a working app, not a half-finished prototype.",
@@ -105,7 +102,6 @@ export const services: Service[] = [
       "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1600&auto=format&fit=crop",
     delivery: "7-14 Days Delivery",
     rating: "4.9 (10+ Reviews)",
-    startingPrice: "$650",
     description: [
       "I design interfaces that feel obvious — clear hierarchy, considered motion, and pixel-perfect Figma files your developers will actually thank you for. Every project starts with the user, not the trend.",
       "From quick MVP wireframes to full design systems with tokens, components, and dark/light themes, I tailor the deliverable to your stage and team.",
@@ -140,7 +136,6 @@ export const services: Service[] = [
       "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=1600&auto=format&fit=crop",
     delivery: "7-10 Days Delivery",
     rating: "4.9 (10+ Reviews)",
-    startingPrice: "$400",
     description: [
       "A modern brand isn't just a logo — it's a system. I deliver typography pairings, color palettes, logo lockups, and usage guidelines that work across web, social, and print.",
       "Whether you're rebranding or starting from zero, I run a structured discovery process to make sure the identity reflects your positioning, not just your taste.",
@@ -174,7 +169,6 @@ export const services: Service[] = [
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1600&auto=format&fit=crop",
     delivery: "10-15 Days Delivery",
     rating: "4.9 (10+ Reviews)",
-    startingPrice: "$800",
     description: [
       "Mobile-first design that respects platform conventions. I design native-feeling iOS and Android apps with attention to navigation patterns, gestures, motion, and accessibility — so your users feel at home from the first tap.",
       "Deliverables include component libraries scoped to mobile, motion specs, and prototypes you can demo to investors or users.",
@@ -208,7 +202,6 @@ export const services: Service[] = [
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop",
     delivery: "30 Days Delivery",
     rating: "5.0 (5+ Reviews)",
-    startingPrice: "$4,500",
     description: [
       "A focused 30-day sprint that takes your idea from a one-pager to a live, paying-customer-ready MVP. We scope ruthlessly, ship weekly, and avoid the perfectionism trap that kills most early projects.",
       "Best for solo founders or pre-seed startups who need momentum and a real product to show users, not another deck.",
