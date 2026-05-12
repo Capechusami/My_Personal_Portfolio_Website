@@ -175,7 +175,7 @@ function Hero() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="relative bg-panel rounded-[28px] border border-line p-3 overflow-hidden h-full flex flex-col"
       >
-        <div className="relative rounded-[22px] overflow-hidden flex-1 min-h-[480px]">
+        <div className="relative rounded-[22px] overflow-hidden flex-1 min-h-[360px]">
           <Image
             src="/profile.jpg"
             alt="Samuel Tesfachew"
@@ -207,7 +207,7 @@ function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-3 font-display tracking-tight text-balance text-4xl sm:text-5xl lg:text-6xl leading-[1.05]"
+          className="mt-3 font-display tracking-tight text-balance text-3xl sm:text-4xl lg:text-[44px] leading-[1.05]"
         >
           I&apos;m <span className="text-accent">Samuel</span>
         </motion.h1>
@@ -215,7 +215,7 @@ function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-5 text-muted leading-relaxed max-w-2xl"
+          className="mt-4 text-muted text-sm md:text-base leading-relaxed max-w-2xl"
         >
           A passionate WordPress and Full-Stack Developer with a focus on
           creating fast, responsive, and SEO-optimized websites. I specialize in
@@ -231,7 +231,7 @@ function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-7 flex items-center gap-3 flex-wrap"
+          className="mt-6 flex items-center gap-3 flex-wrap"
         >
           <a
             href="/cv.pdf"
@@ -255,7 +255,7 @@ function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-4 bg-panel border border-line rounded-2xl p-6"
+          className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-3 bg-panel border border-line rounded-2xl p-5"
         >
           {personal.map(([k, v, isAvailable]) => (
             <div key={k} className="flex justify-between items-baseline gap-3 border-b border-line/60 pb-3 last:border-0 sm:[&:nth-last-child(2)]:border-0">
@@ -322,17 +322,17 @@ function SkillsSection() {
     <div>
       <motion.div {...fadeUp} transition={{ duration: 0.6 }} className="max-w-3xl">
         <p className="text-accent text-xs uppercase tracking-[0.25em]">My Skills</p>
-        <h2 className="mt-3 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.25] text-balance">
+        <h2 className="mt-3 font-display text-2xl md:text-3xl lg:text-4xl tracking-tight leading-[1.2] text-balance">
           Tools I work with <span className="highlight-pill">every day</span>.
         </h2>
-        <p className="mt-5 text-muted leading-relaxed text-base">
+        <p className="mt-4 text-muted leading-relaxed text-sm md:text-base">
           My strongest stack — chosen for speed, scalability, and a polished
           developer experience. Same technologies featured on the home page,
           here zoomed in on the ones I use most.
         </p>
       </motion.div>
 
-      <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
+      <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
         {skills.map((s, i) => (
           <motion.div
             key={s.name}
@@ -382,7 +382,7 @@ function ExperienceSection() {
         }
       />
 
-      <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
         {experience.map((e, i) => (
           <motion.article
             key={e.company}
@@ -613,7 +613,7 @@ function SectionHeader({
       </div>
       <div>
         <p className="text-accent text-xs uppercase tracking-[0.25em]">{eyebrow}</p>
-        <h2 className="mt-2 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-balance max-w-3xl">
+        <h2 className="mt-2 font-display text-2xl md:text-3xl lg:text-4xl tracking-tight leading-[1.1] text-balance max-w-3xl">
           {title}
         </h2>
       </div>

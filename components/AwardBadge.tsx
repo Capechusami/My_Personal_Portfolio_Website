@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 export default function AwardBadge({ size = 180 }: { size?: number }) {
-  const text = "AWARD • WINNING • AGENCY • SINCE • 2022 • ";
+  const text = "AVAILABLE FOR HIRE • LET'S BUILD TOGETHER • ";
   const chars = text.split("");
   return (
     <div

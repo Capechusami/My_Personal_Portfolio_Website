@@ -135,10 +135,10 @@ function Hero() {
           </motion.p>
         </div>
 
-        <div className="relative mt-6 hidden lg:block">
+        <div className="relative mt-6">
           <div className="relative h-[110px] w-full pointer-events-none">
-            <div className="absolute inset-0 flex items-center justify-end">
-              <div className="relative w-[80%] max-w-[520px]">
+            <div className="absolute inset-0 flex items-center justify-center lg:justify-end">
+              <div className="relative w-full max-w-[360px] lg:w-[80%] lg:max-w-[520px]">
                 <Ribbon />
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -148,9 +148,9 @@ function Hero() {
                     delay: 0.6,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="absolute right-[10%] top-[10%] animate-floaty"
+                  className="absolute right-[8%] lg:right-[10%] top-[5%] lg:top-[10%] animate-floaty"
                 >
-                  <AwardBadge size={100} />
+                  <AwardBadge size={88} />
                 </motion.div>
               </div>
             </div>
