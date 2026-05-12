@@ -173,18 +173,6 @@ The site auto-deploys to **Vercel** on every push to `main`.
 
 ---
 
-## 📬 Contact
-
-**Samuel Tesfachew** — UI/UX Designer & Full-Stack Developer
-Based in Addis Ababa, Ethiopia · Available worldwide
-
-- 📧 **Email** — [sami.bachiti@gmail.com](mailto:sami.bachiti@gmail.com)
-- 📞 **Phone** — +251 926 836 442
-- 💼 **LinkedIn** — [samuel-tesfachew-29ba62288](https://www.linkedin.com/in/samuel-tesfachew-29ba62288/)
-- 💻 **GitHub** — [@Capechusami](https://github.com/Capechusami)
-- ✈️ **Telegram** — [@Capechusami](https://t.me/Capechusami)
-
----
 
 ## 📄 License
 
