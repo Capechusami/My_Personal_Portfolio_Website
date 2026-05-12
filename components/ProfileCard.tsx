@@ -41,7 +41,7 @@ export default function ProfileCard() {
       className="relative w-full h-full bg-panel rounded-[28px] border border-line p-3 md:p-4 overflow-hidden flex flex-col"
     >
       {/* portrait container */}
-      <div className="relative rounded-[22px] overflow-hidden bg-black flex-1 min-h-[420px]">
+      <div className="relative rounded-[22px] overflow-hidden bg-black flex-1 min-h-[360px]">
         <Image
           src="/profile.jpg"
           alt="Portrait of Samuel Tesfachew"

@@ -86,7 +86,7 @@ function Hero() {
         <ProfileCard />
       </div>
 
-      <div className="relative flex flex-col py-4 lg:py-6">
+      <div className="relative flex flex-col py-2 lg:py-3">
         {/* Mini profile chip */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -112,12 +112,12 @@ function Hero() {
         </motion.div>
 
         {/* Headline */}
-        <div className="mt-10 lg:mt-8">
+        <div className="mt-6 lg:mt-5">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="font-display font-medium tracking-tight text-balance text-[40px] sm:text-5xl lg:text-[60px] xl:text-[68px] leading-[1.05] lg:max-w-[78%]"
+            className="font-display font-medium tracking-tight text-balance text-[34px] sm:text-[40px] lg:text-5xl xl:text-[54px] leading-[1.05] lg:max-w-[80%]"
           >
             Designing <span className="highlight-pill">crafted</span>{" "}
             interfaces &amp; building{" "}
@@ -127,7 +127,7 @@ function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-7 text-muted max-w-xl text-base leading-relaxed"
+            className="mt-5 text-muted max-w-xl text-sm md:text-base leading-relaxed"
           >
             I&apos;m Samuel — a UI/UX designer and full-stack engineer with deep
             WordPress expertise. I help startups and businesses ship beautiful,
@@ -135,10 +135,10 @@ function Hero() {
           </motion.p>
         </div>
 
-        <div className="relative mt-12 hidden lg:block">
-          <div className="relative h-[180px] w-full pointer-events-none">
+        <div className="relative mt-6 hidden lg:block">
+          <div className="relative h-[110px] w-full pointer-events-none">
             <div className="absolute inset-0 flex items-center justify-end">
-              <div className="relative w-[88%] max-w-[640px]">
+              <div className="relative w-[80%] max-w-[520px]">
                 <Ribbon />
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -148,16 +148,16 @@ function Hero() {
                     delay: 0.6,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="absolute right-[10%] top-[14%] animate-floaty"
+                  className="absolute right-[10%] top-[10%] animate-floaty"
                 >
-                  <AwardBadge size={140} />
+                  <AwardBadge size={100} />
                 </motion.div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 lg:mt-10 relative z-10">
+        <div className="mt-7 lg:mt-6 relative z-10">
           <StatsRow />
         </div>
       </div>

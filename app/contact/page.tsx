@@ -9,6 +9,7 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   function update<K extends keyof typeof form>(k: K, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
@@ -17,12 +18,45 @@ export default function ContactPage() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    // Simulated submission. Wire to your API/email service when ready.
-    await new Promise((r) => setTimeout(r, 900));
-    setLoading(false);
-    setSent(true);
-    setForm({ name: "", email: "", subject: "", message: "" });
-    setTimeout(() => setSent(false), 4000);
+    setError(null);
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      setLoading(false);
+      setError("Email service is not configured yet. Please email me directly at sami.bachiti@gmail.com.");
+      return;
+    }
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: form.name,
+          email: form.email,
+          subject: form.subject || `New message from ${form.name}`,
+          message: form.message,
+          from_name: "Portfolio Contact Form",
+          replyto: form.email,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSent(true);
+        setForm({ name: "", email: "", subject: "", message: "" });
+        setTimeout(() => setSent(false), 5000);
+      } else {
+        setError(data.message || "Something went wrong. Please try again.");
+      }
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -78,6 +112,17 @@ export default function ContactPage() {
               {loading ? "Sending…" : sent ? "Sent!" : "Send message"}
             </motion.button>
           </div>
+
+          {error && (
+            <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">
+              {error}
+            </p>
+          )}
+          {sent && (
+            <p className="text-sm text-accent bg-accent/10 border border-accent/30 rounded-xl px-4 py-3">
+              Thanks! Your message was sent — I&apos;ll reply within 24 hours.
+            </p>
+          )}
         </motion.form>
 
         <motion.aside
