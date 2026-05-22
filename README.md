@@ -2,6 +2,10 @@
 
 # 🌟 Samuel Tesfachew — Personal Portfolio
 
+### Web Programming(CSEFg4305) Portfolio Project
+### Name : Samuel Tesfachew
+### Id.no : UGR/31190/15
+
 **A modern, production-grade portfolio showcasing my work as a UI/UX Designer & Full-Stack Developer.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
