@@ -96,9 +96,9 @@ export default function ProfileCard() {
         </h2>
         <p className="mt-2 text-[13px] leading-relaxed text-muted">
           <span className="text-white">UI/UX Designer</span> &amp;{" "}
-          <span className="text-white">Full-Stack Developer</span> with deep
-          WordPress expertise — turning ideas into fast, beautiful, conversion-
-          focused websites.
+          <span className="text-white">Design Engineer</span> — I design
+          products in Figma and build them in code, from first sketch to
+          launch.
         </p>
 
         <div className="mt-5 flex items-center gap-3 flex-wrap">

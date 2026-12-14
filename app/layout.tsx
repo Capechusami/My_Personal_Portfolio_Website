@@ -11,9 +11,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: "Samuel — Full-Stack & WordPress Developer",
+  title: "Samuel Tesfachew — UI/UX Designer & Design Engineer",
   description:
-    "Building modern websites that perform. Full-Stack Developer, WordPress Expert, and UI/UX Designer.",
+    "Product designer who designs, codes and ships — UI/UX design, brand identity and full-stack web development with Next.js, React and NestJS.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

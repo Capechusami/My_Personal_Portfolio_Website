@@ -8,6 +8,32 @@ export type PortfolioItem = {
 };
 
 export const portfolio: PortfolioItem[] = [
+  // ---- Featured: Design & Development ----
+  {
+    id: "abyssinia-events",
+    title: "Abyssinia Events — Website & Management System Design and Development",
+    category: "Web Development",
+    img: "/portfolio/abyssinia-events.png",
+    href: "/portfolio",
+    external: false,
+  },
+  {
+    id: "hab-jewelry",
+    title: "Hab Jewelry — Website Design and Development",
+    category: "Web Development",
+    img: "/portfolio/hab-jewelry.png",
+    href: "/portfolio",
+    external: false,
+  },
+  {
+    id: "yenecomad",
+    title: "Yenecomad — Website Design and Development",
+    category: "Web Development",
+    img: "/portfolio/yenecomad.png",
+    href: "/portfolio",
+    external: false,
+  },
+
   // ---- Web Development ----
   {
     id: "fundchain",
@@ -25,24 +51,8 @@ export const portfolio: PortfolioItem[] = [
     href: "https://astuecsf.wuaze.com/",
     external: true,
   },
-  {
-    id: "restaurant-website",
-    title: "Sami Coffee — Restaurant Website",
-    category: "Web Development",
-    img: "/portfolio/sami-coffee.png",
-    href: "https://samicoffee.wuaze.com/?i=1",
-    external: true,
-  },
 
   // ---- UI/UX Design ----
-  {
-    id: "car-selling-landing",
-    title: "Modern Car Selling Website Landing Page UI Design",
-    category: "UI/UX Design",
-    img: "/portfolio/car-selling.png",
-    href: "https://www.figma.com/design/r1TjLkeGzDA3wWIDZczQDb/Car-Selling-Website?t=JkEcteUgwhVys7US-1",
-    external: true,
-  },
   {
     id: "course-dashboard",
     title: "Online Learning Dashboard UI Design",
