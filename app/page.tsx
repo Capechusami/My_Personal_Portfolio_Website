@@ -17,6 +17,7 @@ import AwardBadge from "@/components/AwardBadge";
 import Ribbon from "@/components/Ribbon";
 import Counter from "@/components/Counter";
 import CursorFollower from "@/components/CursorFollower";
+import SurfaceField from "@/components/SurfaceField";
 import { services } from "@/lib/services";
 import { blogs } from "@/lib/blogs";
 import { portfolio } from "@/lib/portfolio";
@@ -66,7 +67,9 @@ const UPWORK_URL = "https://www.upwork.com/freelancers/~01fc38a8fe4cea92fd";
 
 export default function HomePage() {
   return (
-    <div className="max-w-[1320px] mx-auto space-y-32 px-4 sm:px-6 lg:px-8">
+    <>
+    <SurfaceField />
+    <div className="relative z-[1] max-w-[1320px] mx-auto space-y-32 px-4 sm:px-6 lg:px-8">
       <CursorFollower />
       <Hero />
       <AboutSection />
@@ -76,6 +79,7 @@ export default function HomePage() {
       <TestimonialsSection />
       <BlogSection />
     </div>
+    </>
   );
 }
 
@@ -131,10 +135,9 @@ function Hero() {
             transition={{ duration: 0.7, delay: 0.35 }}
             className="mt-5 text-muted max-w-xl text-sm md:text-base leading-relaxed"
           >
-            I&apos;m Samuel — a UI/UX designer who writes production code. I
-            shape intuitive experiences in Figma, then build them pixel-perfect
-            with React and Next.js, taking products from first sketch to live
-            launch with no hand-off gaps.
+            I&apos;m Samuel, a UI/UX designer and builder. I shape intuitive,
+            beautiful experiences and carry them all the way to a polished,
+            live product — from first sketch to launch, with no hand-off gaps.
           </motion.p>
         </div>
 
@@ -217,11 +220,9 @@ function AboutSection() {
       >
         <p>
           Most products lose something between the mockup and the browser. I
-          close that gap. I research the problem, shape the experience in{" "}
-          <span className="text-white">Figma</span>, then engineer it myself
-          with <span className="text-white">React, Next.js</span> and{" "}
-          <span className="text-white">NestJS</span>, so every detail I design
-          is the detail your users get.
+          close that gap. I research the problem, shape the experience, then{" "}
+          <span className="text-white">build it myself</span>, so every
+          detail I design is the detail your users get.
         </p>
         <p>
           From brand identity to the final deploy, I own the craft end-to-end:
