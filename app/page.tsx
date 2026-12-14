@@ -16,6 +16,7 @@ import ProfileCard from "@/components/ProfileCard";
 import AwardBadge from "@/components/AwardBadge";
 import Ribbon from "@/components/Ribbon";
 import Counter from "@/components/Counter";
+import CursorFollower from "@/components/CursorFollower";
 import { services } from "@/lib/services";
 import { blogs } from "@/lib/blogs";
 import { portfolio } from "@/lib/portfolio";
@@ -38,7 +39,7 @@ const stats = [
 const testimonials = [
   {
     quote:
-      "Samuel delivered an amazing website—fast, responsive, and beautifully designed. His WordPress expertise and full-stack knowledge made the whole process smooth and efficient. I'll definitely work with him again.",
+      "Samuel delivered an amazing website—fast, responsive, and beautifully designed. His design eye and full-stack knowledge made the whole process smooth and efficient. I'll definitely work with him again.",
     name: "Bethelem Abera",
     role: "CEO",
     avatar: "https://i.pravatar.cc/120?img=47",
@@ -66,6 +67,7 @@ const UPWORK_URL = "https://www.upwork.com/freelancers/~01fc38a8fe4cea92fd";
 export default function HomePage() {
   return (
     <div className="max-w-[1320px] mx-auto space-y-32 px-4 sm:px-6 lg:px-8">
+      <CursorFollower />
       <Hero />
       <AboutSection />
       <ServicesSection />
@@ -106,7 +108,7 @@ function Hero() {
           <div className="text-sm leading-tight">
             <div className="font-medium">Samuel Tesfachew</div>
             <div className="text-muted text-xs">
-              UI/UX Designer · Full-Stack &amp; WordPress Developer
+              Product Designer · Design Engineer
             </div>
           </div>
         </motion.div>
@@ -129,9 +131,10 @@ function Hero() {
             transition={{ duration: 0.7, delay: 0.35 }}
             className="mt-5 text-muted max-w-xl text-sm md:text-base leading-relaxed"
           >
-            I&apos;m Samuel — a UI/UX designer and full-stack engineer with deep
-            WordPress expertise. I help startups and businesses ship beautiful,
-            high-performing digital products.
+            I&apos;m Samuel — a UI/UX designer who writes production code. I
+            shape intuitive experiences in Figma, then build them pixel-perfect
+            with React and Next.js, taking products from first sketch to live
+            launch with no hand-off gaps.
           </motion.p>
         </div>
 
@@ -175,7 +178,7 @@ function StatsRow() {
       {stats.map((s) => (
         <div
           key={s.l}
-          className="bg-panel border border-line rounded-2xl p-4 sm:p-5 hover:border-accent/50 transition-colors"
+          className="spotlight bg-panel border border-line rounded-2xl p-4 sm:p-5 hover:border-accent/50 transition-colors"
         >
           <div className="font-display text-3xl sm:text-4xl font-medium">
             <Counter to={s.n} suffix={s.s} pad={s.pad ?? 0} />
@@ -197,9 +200,9 @@ function AboutSection() {
           About me
         </p>
         <h2 className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.25] text-balance">
-          A <span className="highlight-pill">UI/UX Designer</span> &amp;
-          Full-Stack Engineer who ships{" "}
-          <span className="highlight-pill">production</span>-grade work.
+          A product designer who{" "}
+          <span className="highlight-pill">designs</span>, codes &amp;{" "}
+          <span className="highlight-pill">ships</span>.
         </h2>
 
         <div className="mt-8">
@@ -213,22 +216,35 @@ function AboutSection() {
         className="space-y-5 text-muted leading-relaxed text-base"
       >
         <p>
-          I&apos;m a dedicated{" "}
-          <span className="text-white">UI/UX Designer</span>,{" "}
-          <span className="text-white">Full-Stack Developer</span>, and{" "}
-          <span className="text-white">WordPress expert</span> with hands-on
-          experience building modern, responsive, high-performing websites.
-          I&apos;ve spent years mastering the technologies, frameworks, and
-          design principles that power today&apos;s digital experiences —
-          helping businesses build strong online identities through clean code,
-          thoughtful design, and SEO-optimized structures.
+          Most products lose something between the mockup and the browser. I
+          close that gap. I research the problem, shape the experience in{" "}
+          <span className="text-white">Figma</span>, then engineer it myself
+          with <span className="text-white">React, Next.js</span> and{" "}
+          <span className="text-white">NestJS</span>, so every detail I design
+          is the detail your users get.
         </p>
         <p>
-          By blending engineering with user-centered design, I create digital
-          solutions that go far beyond traditional websites. Every project is
-          crafted with speed, usability, accessibility, and long-term
-          scalability in mind.
+          From brand identity to the final deploy, I own the craft end-to-end:
+          interfaces that feel effortless, code that performs, and products
+          built to grow with your business.
         </p>
+
+        <div className="grid grid-cols-3 gap-3 pt-2">
+          {[
+            { k: "01", t: "Design", d: "Research, UX & UI" },
+            { k: "02", t: "Code", d: "Front to back" },
+            { k: "03", t: "Ship", d: "Launch & iterate" },
+          ].map((s) => (
+            <div
+              key={s.t}
+              className="spotlight group rounded-2xl border border-line bg-panel p-4 hover:border-accent/50 transition-colors"
+            >
+              <div className="text-[10px] tracking-[0.2em] text-accent">{s.k}</div>
+              <div className="mt-2 font-display text-lg text-white">{s.t}</div>
+              <div className="text-xs text-muted mt-0.5">{s.d}</div>
+            </div>
+          ))}
+        </div>
         <Link
           href="/about"
           className="group inline-flex items-center gap-2 mt-2 text-accent"
@@ -247,15 +263,15 @@ function AboutSection() {
 /* ---------------- Services ---------------- */
 
 function ServicesSection() {
-  const featured = services.slice(0, 3);
+  const featured = services.slice(0, 6);
   return (
     <section id="services">
       <SectionHeader
         eyebrow="Services I Provide"
         title={
           <>
-            Boost Your Business with{" "}
-            <span className="highlight-pill">Expert</span> Web Development
+            From <span className="highlight-pill">brand</span> to product —
+            designed &amp; built end-to-end
           </>
         }
         rightCta={{ href: "/services", label: "View All Services" }}
@@ -268,7 +284,7 @@ function ServicesSection() {
             {...fadeUp}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             whileHover={{ y: -4 }}
-            className="group bg-panel border border-line rounded-2xl overflow-hidden hover:border-accent/60 transition-colors flex flex-col"
+            className="spotlight group bg-panel border border-line rounded-2xl overflow-hidden hover:border-accent/60 transition-colors flex flex-col"
           >
             <Link
               href={`/services/${s.slug}`}
@@ -278,9 +294,9 @@ function ServicesSection() {
                 src={s.banner}
                 alt={s.title}
                 fill
-                sizes="(max-width:1024px) 50vw, 33vw"
+                quality={90}
+                sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
-                unoptimized={false}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-panel via-panel/40 to-transparent" />
               <div className="absolute top-3 left-3 w-11 h-11 rounded-xl bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center text-accent">
@@ -291,10 +307,14 @@ function ServicesSection() {
               </div>
             </Link>
             <div className="p-6 flex-1 flex flex-col">
-              <h3 className="font-display text-lg leading-snug min-h-[3rem]">
+              <h3 className="font-display text-lg leading-snug">
                 {s.title}
               </h3>
-              <div className="mt-5 pt-5 border-t border-line space-y-2 text-xs text-muted">
+              <p className="mt-2 text-sm text-muted leading-relaxed line-clamp-2">
+                {s.short}
+              </p>
+              <div className="flex-1 min-h-5" />
+              <div className="pt-5 border-t border-line space-y-2 text-xs text-muted">
                 <div className="flex items-center gap-2">
                   <Clock size={13} className="text-accent" /> {s.delivery}
                 </div>
@@ -329,7 +349,7 @@ function ServicesSection() {
 
 function PortfolioSection() {
   const [filter, setFilter] = useState<"All" | "Web Development" | "UI/UX Design">("All");
-  const list = (filter === "All" ? portfolio : portfolio.filter((p) => p.category === filter)).slice(0, 4);
+  const list = (filter === "All" ? portfolio : portfolio.filter((p) => p.category === filter)).slice(0, 5);
 
   return (
     <section id="portfolio">
@@ -361,6 +381,7 @@ function PortfolioSection() {
 
       <motion.div layout className="mt-8 grid sm:grid-cols-2 gap-5">
         {list.map((p, i) => {
+          const featured = i === 0;
           const linkProps = p.external
             ? { href: p.href, target: "_blank", rel: "noopener noreferrer" }
             : { href: p.href };
@@ -372,27 +393,40 @@ function PortfolioSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
               whileHover={{ y: -4 }}
-              className="group relative rounded-2xl overflow-hidden border border-line bg-panel"
+              data-cursor="view"
+              className={`spotlight group rounded-2xl overflow-hidden border border-line bg-panel hover:border-accent/50 transition-colors ${
+                featured ? "sm:col-span-2" : ""
+              }`}
             >
-              <Link {...linkProps}>
-                <div className="relative aspect-[16/10] overflow-hidden">
+              <Link {...linkProps} className="block">
+                {/* Native ~2.13:1 ratio of the project covers — shown uncropped, in full resolution */}
+                <div className="relative aspect-[32/15] overflow-hidden bg-black">
                   <Image
                     src={p.img}
                     alt={p.title}
                     fill
-                    sizes="(max-width:1024px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    quality={95}
+                    priority={featured}
+                    sizes={featured ? "(max-width:1400px) 100vw, 1320px" : "(max-width:640px) 100vw, 660px"}
+                    className="object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                  <span className="absolute top-3 left-3 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 backdrop-blur border border-white/10 text-accent">
-                    {p.category}
-                  </span>
-                  <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-accent text-black flex items-center justify-center opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
-                    <ArrowUpRight size={16} />
+                </div>
+                <div className="flex items-center justify-between gap-4 p-5">
+                  <div className="min-w-0">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-accent">
+                      {p.category}
+                    </span>
+                    <h3
+                      className={`mt-1.5 font-display leading-snug ${
+                        featured ? "text-xl md:text-2xl" : "text-lg"
+                      }`}
+                    >
+                      {p.title}
+                    </h3>
                   </div>
-                  <h3 className="absolute left-5 right-5 bottom-4 font-display text-xl leading-snug">
-                    {p.title}
-                  </h3>
+                  <span className="flex-shrink-0 w-10 h-10 rounded-full border border-line flex items-center justify-center text-muted group-hover:bg-accent group-hover:text-black group-hover:border-accent transition-all">
+                    <ArrowUpRight size={16} className="group-hover:rotate-45 transition-transform" />
+                  </span>
                 </div>
               </Link>
             </motion.article>
@@ -416,31 +450,44 @@ const skillGroupsFull: SkillGroupFull[] = [
   {
     category: "Frontend",
     items: [
+      { name: "Next.js", slug: "nextdotjs", color: "#FFFFFF", level: 90, iconUrl: "https://cdn.simpleicons.org/nextdotjs/FFFFFF" },
+      { name: "React", slug: "react", color: "#61DAFB", level: 92, iconUrl: devicon("react") },
+      { name: "TypeScript", slug: "typescript", color: "#3178C6", level: 85, iconUrl: devicon("typescript") },
+      { name: "JavaScript", slug: "javascript", color: "#F7DF1E", level: 90, iconUrl: devicon("javascript") },
+      { name: "Tailwind", slug: "tailwindcss", color: "#06B6D4", level: 92, iconUrl: devicon("tailwindcss") },
+      { name: "Three.js", slug: "threedotjs", color: "#FFFFFF", level: 72, iconUrl: "https://cdn.simpleicons.org/threedotjs/FFFFFF" },
+      { name: "GSAP", slug: "gsap", color: "#88CE02", level: 82, iconUrl: "https://cdn.simpleicons.org/gsap/88CE02" },
       { name: "HTML5", slug: "html5", color: "#E34F26", level: 95, iconUrl: devicon("html5") },
       { name: "CSS3", slug: "css3", color: "#1572B6", level: 92, iconUrl: devicon("css3") },
-      { name: "JavaScript", slug: "javascript", color: "#F7DF1E", level: 90, iconUrl: devicon("javascript") },
-      { name: "TypeScript", slug: "typescript", color: "#3178C6", level: 85, iconUrl: devicon("typescript") },
-      { name: "React", slug: "react", color: "#61DAFB", level: 88, iconUrl: devicon("react") },
-      { name: "Next.js", slug: "nextdotjs", color: "#FFFFFF", level: 85, iconUrl: devicon("nextjs") },
-      { name: "Tailwind", slug: "tailwindcss", color: "#06B6D4", level: 92, iconUrl: devicon("tailwindcss") },
     ],
   },
   {
     category: "Backend",
     items: [
-      { name: "Node.js", slug: "nodedotjs", color: "#339933", level: 82, iconUrl: devicon("nodejs") },
-      { name: "Express", slug: "express", color: "#FFFFFF", level: 80, iconUrl: "https://cdn.simpleicons.org/express/FFFFFF" },
+      { name: "NestJS", slug: "nestjs", color: "#E0234E", level: 82, iconUrl: devicon("nestjs") },
+      { name: "Node.js", slug: "nodedotjs", color: "#339933", level: 85, iconUrl: devicon("nodejs") },
+      { name: "Express", slug: "express", color: "#FFFFFF", level: 82, iconUrl: "https://cdn.simpleicons.org/express/FFFFFF" },
+      { name: "FastAPI", slug: "fastapi", color: "#009688", level: 72, iconUrl: devicon("fastapi") },
       { name: "PHP", slug: "php", color: "#777BB4", level: 78, iconUrl: devicon("php") },
-      { name: "Python", slug: "python", color: "#3776AB", level: 72, iconUrl: devicon("python") },
-      { name: "PostgreSQL", slug: "postgresql", color: "#4169E1", level: 75, iconUrl: devicon("postgresql") },
     ],
   },
   {
-    category: "CMS & Design",
+    category: "Database",
     items: [
-      { name: "WordPress", slug: "wordpress", color: "#3FB1F3", level: 96, iconUrl: "https://cdn.simpleicons.org/wordpress/3FB1F3" },
-      { name: "Elementor", slug: "elementor", color: "#92003B", level: 94 },
-      { name: "Figma", slug: "figma", color: "#F24E1E", level: 88, iconUrl: devicon("figma") },
+      { name: "PostgreSQL", slug: "postgresql", color: "#4169E1", level: 80, iconUrl: devicon("postgresql") },
+      { name: "MongoDB", slug: "mongodb", color: "#47A248", level: 82, iconUrl: devicon("mongodb") },
+      { name: "MySQL", slug: "mysql", color: "#5BA4D8", level: 80, iconUrl: "https://cdn.simpleicons.org/mysql/5BA4D8" },
+      { name: "MariaDB", slug: "mariadb", color: "#E7A27F", level: 75, iconUrl: "https://cdn.simpleicons.org/mariadb/E7A27F" },
+      { name: "Supabase", slug: "supabase", color: "#3ECF8E", level: 74, iconUrl: devicon("supabase") },
+    ],
+  },
+  {
+    category: "Design",
+    items: [
+      { name: "Figma", slug: "figma", color: "#F24E1E", level: 95, iconUrl: devicon("figma") },
+      { name: "Illustrator", slug: "adobeillustrator", color: "#FF9A00", level: 85, iconUrl: devicon("illustrator") },
+      { name: "Photoshop", slug: "adobephotoshop", color: "#31A8FF", level: 85, iconUrl: devicon("photoshop") },
+      { name: "Framer", slug: "framer", color: "#0099FF", level: 80, iconUrl: "https://cdn.simpleicons.org/framer/FFFFFF" },
     ],
   },
   {
@@ -503,8 +550,8 @@ function SkillsSection() {
         }
       />
       <p className="mt-5 text-muted max-w-2xl text-base leading-relaxed">
-        A balanced stack across design, frontend, backend, CMS, and tools —
-        chosen for speed, scalability, and developer experience.
+        One stack from pixel to production — design, frontend, backend and
+        data — chosen for craft, speed and scale.
       </p>
 
       <div className="mt-12 space-y-12">
@@ -520,7 +567,7 @@ function SkillsSection() {
                 {g.category}
               </h3>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-9 gap-4">
               {g.items.map((t, i) => (
                 <motion.div
                   key={t.name}
@@ -529,7 +576,7 @@ function SkillsSection() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   whileHover={{ y: -4, scale: 1.04 }}
-                  className="group flex flex-col items-center gap-3 bg-panel border border-line rounded-2xl p-4 pt-5 hover:border-accent/60 transition-colors"
+                  className="spotlight group flex flex-col items-center gap-3 bg-panel border border-line rounded-2xl p-4 pt-5 hover:border-accent/60 transition-colors"
                 >
                   <div className="relative w-24 h-24 flex items-center justify-center">
                     <SkillRing level={t.level} color={t.color} size={96} />
