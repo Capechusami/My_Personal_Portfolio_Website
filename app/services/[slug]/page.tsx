@@ -20,6 +20,13 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getServiceBySlug, services } from "@/lib/services";
+import { portfolio } from "@/lib/portfolio";
+
+const commitments = [
+  "Fixed scope & timeline agreed upfront",
+  "You own 100% of the files and code",
+  "Replies within 24 hours",
+];
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -66,6 +73,9 @@ export default function ServiceDetailPage() {
   const Icon = service.icon;
   const index = services.findIndex((s) => s.slug === service.slug);
   const others = [1, 2, 3].map((n) => services[(index + n) % services.length]);
+  const work = service.related
+    .map((id) => portfolio.find((p) => p.id === id))
+    .filter((p): p is (typeof portfolio)[number] => Boolean(p));
 
   return (
     <article className="max-w-[1320px] mx-auto pb-20">
@@ -147,11 +157,19 @@ export default function ServiceDetailPage() {
               <ArrowUpRight size={16} className="group-hover:rotate-45 transition-transform" />
             </Link>
             <Link
-              href="/portfolio"
+              href={work.length ? "#work" : "/portfolio"}
               className="mt-3 flex items-center justify-center gap-2 py-3 rounded-full border border-white/15 text-sm hover:border-accent hover:text-accent transition-colors"
             >
               See related work
             </Link>
+            <ul className="mt-5 pt-5 border-t border-white/10 space-y-2.5">
+              {commitments.map((c) => (
+                <li key={c} className="flex items-center gap-2.5 text-xs text-white/75">
+                  <Check size={13} className="text-accent flex-shrink-0" strokeWidth={3} />
+                  {c}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </motion.header>
@@ -177,6 +195,10 @@ export default function ServiceDetailPage() {
           <h2 className="mt-3 font-display text-3xl md:text-4xl tracking-tight leading-[1.15] text-balance">
             What this service <span className="highlight-pill">delivers</span>.
           </h2>
+          <div className="mt-6 rounded-2xl border-l-2 border-accent bg-accent/[0.04] pl-5 pr-4 py-4">
+            <div className="text-[11px] uppercase tracking-[0.2em] text-accent">The challenge</div>
+            <p className="mt-2 text-white/85 leading-relaxed">{service.challenge}</p>
+          </div>
           <div className="mt-6 space-y-4 text-muted leading-relaxed text-base">
             {service.description.map((p, i) => (
               <p key={i}>{p}</p>
@@ -272,13 +294,57 @@ export default function ServiceDetailPage() {
                 <div className="relative z-10 w-10 h-10 rounded-full bg-accent text-black font-display font-bold flex items-center justify-center text-sm ring-8 ring-bg">
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                <h3 className="mt-5 font-display text-xl">{step.title}</h3>
+                <div className="mt-5 text-[11px] uppercase tracking-[0.2em] text-accent">{step.when}</div>
+                <h3 className="mt-1.5 font-display text-xl">{step.title}</h3>
                 <p className="mt-2 text-sm text-muted leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* ---------- Selected work (proof) ---------- */}
+      {work.length > 0 && (
+        <section id="work" className="mt-24 scroll-mt-24">
+          <motion.div {...reveal} transition={{ duration: 0.5 }}>
+            <p className="text-accent text-xs uppercase tracking-[0.25em]">Selected work</p>
+            <h2 className="mt-3 font-display text-3xl md:text-4xl tracking-tight leading-[1.15]">
+              Real projects, delivered.
+            </h2>
+          </motion.div>
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {work.map((p, i) => (
+              <motion.a
+                key={p.id}
+                href={p.href}
+                {...(p.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                {...reveal}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+                data-cursor="view"
+                className="spotlight group block bg-panel border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
+              >
+                <div className="relative aspect-[32/15] overflow-hidden bg-black">
+                  <Image
+                    src={p.img}
+                    alt={p.title}
+                    fill
+                    quality={90}
+                    sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 440px"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="p-5 flex items-center justify-between gap-3">
+                  <h3 className="font-display text-base leading-snug">{p.title}</h3>
+                  <ArrowUpRight
+                    size={16}
+                    className="text-muted group-hover:text-accent group-hover:rotate-45 transition-all flex-shrink-0"
+                  />
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ---------- Why work with me ---------- */}
       <section className="mt-24">

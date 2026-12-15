@@ -171,7 +171,7 @@ const faqs = [
   },
   {
     q: "How long does a typical project take?",
-    a: "It depends on scope. A logo or brand identity usually takes 1–2 weeks, a website design and build around 2–4 weeks, and a full product or web application 4–8 weeks. After our first call you'll receive a clear timeline with milestones.",
+    a: "It depends on scope. A logo or brand identity is delivered within a week, web or mobile app design takes 1–2 weeks, and a fully developed website or web application takes 2–4 weeks. After our first call you'll receive a clear timeline with milestones.",
   },
   {
     q: "How do we get started?",

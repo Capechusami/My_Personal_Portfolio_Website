@@ -11,8 +11,17 @@ function useNow() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
     setNow(new Date());
-    const id = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(id);
+    // Tick exactly on each minute boundary so the displayed minute is never stale.
+    let id: ReturnType<typeof setTimeout>;
+    const schedule = () => {
+      const msToNextMinute = 60_000 - (Date.now() % 60_000);
+      id = setTimeout(() => {
+        setNow(new Date());
+        schedule();
+      }, msToNextMinute + 50);
+    };
+    schedule();
+    return () => clearTimeout(id);
   }, []);
   return now;
 }
@@ -21,7 +30,7 @@ export default function TopBar() {
   const now = useNow();
   const day = now?.toLocaleDateString("en-US", { weekday: "short" });
   const date = now?.toLocaleDateString("en-US", { month: "short", day: "2-digit" });
-  const time = now?.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+  const time = now?.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
 
   return (
     <header className="fixed top-0 left-0 right-0 z-30 px-4 md:px-6 lg:px-8 py-4 flex items-center justify-between pointer-events-none">
