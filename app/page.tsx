@@ -16,8 +16,6 @@ import ProfileCard from "@/components/ProfileCard";
 import AwardBadge from "@/components/AwardBadge";
 import Ribbon from "@/components/Ribbon";
 import Counter from "@/components/Counter";
-import CursorFollower from "@/components/CursorFollower";
-import SurfaceField from "@/components/SurfaceField";
 import { services } from "@/lib/services";
 import { blogs } from "@/lib/blogs";
 import { portfolio } from "@/lib/portfolio";
@@ -67,10 +65,7 @@ const UPWORK_URL = "https://www.upwork.com/freelancers/~01fc38a8fe4cea92fd";
 
 export default function HomePage() {
   return (
-    <>
-    <SurfaceField />
-    <div className="relative z-[1] max-w-[1320px] mx-auto space-y-32 px-4 sm:px-6 lg:px-8">
-      <CursorFollower />
+    <div className="max-w-[1320px] mx-auto space-y-32 px-4 sm:px-6 lg:px-8">
       <Hero />
       <AboutSection />
       <ServicesSection />
@@ -79,7 +74,6 @@ export default function HomePage() {
       <TestimonialsSection />
       <BlogSection />
     </div>
-    </>
   );
 }
 
@@ -635,7 +629,7 @@ function TestimonialsSection() {
         }
       />
 
-      <div className="mt-10 relative bg-panel border border-line rounded-3xl p-8 md:p-12 overflow-hidden">
+      <div className="spotlight mt-10 relative bg-panel border border-line rounded-3xl p-8 md:p-12 overflow-hidden">
         <Quote
           size={120}
           className="absolute -top-6 -left-4 text-accent/10"
@@ -732,7 +726,7 @@ function BlogSection() {
             {...fadeUp}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             whileHover={{ y: -4 }}
-            className="group bg-panel border border-line rounded-2xl overflow-hidden"
+            className="spotlight group bg-panel border border-line rounded-2xl overflow-hidden"
           >
             <Link href={`/blogs/${b.slug}`}>
               <div className="relative aspect-[16/10] overflow-hidden">

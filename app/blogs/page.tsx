@@ -27,7 +27,7 @@ export default function BlogsPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="mt-12 grid lg:grid-cols-2 gap-6 bg-panel border border-line rounded-2xl overflow-hidden group"
+        className="spotlight mt-12 grid lg:grid-cols-2 gap-6 bg-panel border border-line rounded-2xl overflow-hidden group"
       >
         <Link
           href={`/blogs/${featured.slug}`}
@@ -79,7 +79,7 @@ export default function BlogsPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.07 }}
             whileHover={{ y: -4 }}
-            className="group bg-panel border border-line rounded-2xl overflow-hidden"
+            className="spotlight group bg-panel border border-line rounded-2xl overflow-hidden"
           >
             <Link href={`/blogs/${p.slug}`}>
               <div className="relative aspect-[16/10] overflow-hidden">

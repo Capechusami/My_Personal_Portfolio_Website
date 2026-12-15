@@ -29,7 +29,7 @@ export default function ServicesPage() {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: i * 0.06 }}
             whileHover={{ y: -4 }}
-            className="group relative bg-panel border border-line rounded-2xl overflow-hidden hover:border-accent/60 transition-colors flex flex-col"
+            className="spotlight group relative bg-panel border border-line rounded-2xl overflow-hidden hover:border-accent/60 transition-colors flex flex-col"
           >
             {/* Banner */}
             <Link
@@ -95,7 +95,7 @@ export default function ServicesPage() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="mt-12 bg-panel border border-line rounded-2xl p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+        className="spotlight mt-12 bg-panel border border-line rounded-2xl p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
       >
         <div>
           <h3 className="font-display text-2xl">Ready to start?</h3>

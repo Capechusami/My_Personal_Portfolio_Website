@@ -6,6 +6,8 @@ import TopBar from "@/components/TopBar";
 import PageTransition from "@/components/PageTransition";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import CursorFollower from "@/components/CursorFollower";
+import SurfaceField from "@/components/SurfaceField";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
@@ -30,6 +32,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </main>
           <BackToTop />
+          <SurfaceField />
+          <CursorFollower />
         </div>
       </body>
     </html>
