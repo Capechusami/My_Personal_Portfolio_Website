@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 type Mode = "default" | "link" | "view";
@@ -74,7 +75,7 @@ export default function CursorFollower() {
 
   const ringSize = mode === "view" ? 88 : mode === "link" ? 56 : 34;
 
-  return (
+  return createPortal(
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[100]">
       {/* Trailing ring */}
       <motion.div
@@ -122,6 +123,7 @@ export default function CursorFollower() {
           className="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_12px_rgba(34,224,106,0.9)]"
         />
       </motion.div>
-    </div>
+    </div>,
+    document.body
   );
 }

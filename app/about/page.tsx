@@ -39,18 +39,43 @@ const personal = [
 const devicon = (name: string, variant = "original") =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-${variant}.svg`;
 
+// Design tools first, then the build stack.
 const skills = [
-  { name: "WordPress", level: 95, color: "#3FB1F3", iconUrl: "https://cdn.simpleicons.org/wordpress/3FB1F3" },
-  { name: "Elementor", level: 97, color: "#92003B", iconUrl: "https://cdn.simpleicons.org/elementor/E5286B" },
-  { name: "Figma", level: 85, color: "#F24E1E", iconUrl: devicon("figma") },
-  { name: "React", level: 89, color: "#61DAFB", iconUrl: devicon("react") },
-  { name: "Next.js", level: 88, color: "#FFFFFF", iconUrl: devicon("nextjs") },
-  { name: "Tailwind", level: 92, color: "#06B6D4", iconUrl: devicon("tailwindcss") },
-  { name: "TypeScript", level: 85, color: "#3178C6", iconUrl: devicon("typescript") },
-  { name: "PHP", level: 75, color: "#777BB4", iconUrl: devicon("php") },
+  { name: "Figma", level: 95, color: "#F24E1E", iconUrl: devicon("figma") },
+  { name: "Framer", level: 80, color: "#0099FF", iconUrl: "https://cdn.simpleicons.org/framer/FFFFFF" },
+  { name: "Illustrator", level: 85, color: "#FF9A00", iconUrl: devicon("illustrator") },
+  { name: "Photoshop", level: 85, color: "#31A8FF", iconUrl: devicon("photoshop") },
+  { name: "Next.js", level: 90, color: "#FFFFFF", iconUrl: "https://cdn.simpleicons.org/nextdotjs/FFFFFF" },
+  { name: "React", level: 92, color: "#61DAFB", iconUrl: devicon("react") },
+  { name: "Node.js", level: 85, color: "#339933", iconUrl: devicon("nodejs") },
+  { name: "NestJS", level: 82, color: "#E0234E", iconUrl: devicon("nestjs") },
 ];
 
 const experience = [
+  {
+    company: "Horan Technologies",
+    role: "Product (UI/UX) Designer",
+    period: "2026 · Addis Ababa · Remote / Hybrid",
+    desc: "Joined as a UI/UX Design Intern and grew into a Product Designer role. Designing end-to-end product experiences in Figma, from user research, flows and wireframes to high-fidelity interfaces, interactive prototypes and developer-ready handoff, while helping shape a consistent, scalable design system.",
+    cert: false,
+    url: "",
+  },
+  {
+    company: "Diligence Technologies",
+    role: "Software Engineer (Intern)",
+    period: "Jun — Sep 2026 · Hybrid",
+    desc: "Worked across design and engineering on full-stack web products: translating Figma designs into responsive, production-ready interfaces, building features end-to-end and collaborating with the team through reviews and iterative releases.",
+    cert: false,
+    url: "",
+  },
+  {
+    company: "Future Interns",
+    role: "UI/UX Designer (Intern)",
+    period: "Feb — Apr 2026 · Remote",
+    desc: "Completed real-world UI/UX design tasks, researching user needs, mapping journeys and designing clean, accessible interfaces and prototypes, delivered remotely against clear briefs and deadlines.",
+    cert: false,
+    url: "",
+  },
   {
     company: "Yencomad Construction Plc",
     role: "WordPress Developer (Intern)",
@@ -133,20 +158,40 @@ const certificates = [
 
 const faqs = [
   {
-    q: "What services do you offer as a developer?",
-    a: "I specialize in WordPress development, full-stack web development, UI/UX design, and modern front-end technologies. I build responsive, fast, and secure websites tailored to business needs.",
+    q: "What services do you offer?",
+    a: "I help teams go from idea to live product: UI/UX and product design, website design and development, full-stack web applications, mobile app design, brand identity and logo design. You can hire me for a single phase or the whole journey.",
   },
   {
-    q: "Can you build a fully custom website from scratch?",
-    a: "Absolutely. From wireframes and design to backend, deployment, and SEO setup — I handle the full process. Whether you need a custom WordPress build or a Next.js full-stack app, I tailor every detail to your goals.",
+    q: "What does your design process look like?",
+    a: "Every project moves through four stages: discover (goals, users and constraints), define (flows, structure and wireframes), design (high-fidelity UI and interactive prototypes) and deliver (handoff or build, then launch). You review progress at each stage, so there are no surprises at the end.",
   },
   {
-    q: "Do you provide ongoing maintenance and support?",
-    a: "Yes. I offer flexible monthly maintenance plans covering updates, security patches, performance monitoring, content edits, and technical support — so your site stays optimized long after launch.",
+    q: "Can you design and build the product, or only design it?",
+    a: "Both. I design products and also build them, which means what you approve in the design is exactly what ships. If you already have an engineering team, I deliver clean, well-documented Figma files and stay available to support them during development.",
   },
   {
-    q: "How long does it take to complete a project?",
-    a: "Most WordPress sites ship in 7–14 days. Full-stack web apps typically take 2–4 weeks depending on scope. After our first call, I send a clear timeline with milestones so you know exactly what to expect.",
+    q: "How long does a typical project take?",
+    a: "It depends on scope. A logo or brand identity usually takes 1–2 weeks, a website design and build around 2–4 weeks, and a full product or web application 4–8 weeks. After our first call you'll receive a clear timeline with milestones.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Reach out through the contact page or email with a short description of your project. We'll schedule a free discovery call to discuss your goals, and I'll follow up with a proposal covering scope, timeline and deliverables, usually within 24 hours.",
+  },
+  {
+    q: "Can you improve or redesign an existing product?",
+    a: "Yes. I start with a UX audit to identify the issues that hurt usability and conversion the most, then propose a prioritised redesign. Improvements can be rolled out in phases, so your product keeps running while it gets better.",
+  },
+  {
+    q: "How do you handle feedback and revisions?",
+    a: "Feedback is built into the process. Each stage includes review rounds, and I share work early through prototypes so we can adjust direction before it becomes costly. Clear, structured feedback keeps the project moving on schedule.",
+  },
+  {
+    q: "Do you work with international clients?",
+    a: "Absolutely. I work remotely with clients around the world, communicate fluently in English, and adapt to your time zone for calls and updates. Collaboration happens in tools like Figma, Slack and Google Meet.",
+  },
+  {
+    q: "Do you offer support after launch?",
+    a: "Yes. Every project includes a support period after launch for fixes and small adjustments. For ongoing work, such as new features, design iterations or continuous improvements, we can set up a flexible retainer.",
   },
 ];
 
@@ -217,14 +262,15 @@ function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-4 text-muted text-sm md:text-base leading-relaxed max-w-2xl"
         >
-          A passionate WordPress and Full-Stack Developer with a focus on
-          creating fast, responsive, and SEO-optimized websites. I specialize in
-          building modern web solutions that not only look great but also
-          deliver seamless user experiences. From custom WordPress development
-          to full-stack web applications and intuitive UI/UX design, my goal is
-          to help businesses establish a strong online presence, engage their
-          audience, and achieve measurable growth.{" "}
-          <span className="text-white">Let&apos;s build your digital presence together!</span>
+          A product designer (UI/UX) who designs, builds and ships. I turn
+          complex problems into clear, intuitive experiences, grounded in
+          research, shaped through thoughtful interaction design and refined
+          down to the last pixel. Because I also build what I design, nothing is
+          lost between the idea and the live product: every flow, state and
+          detail reaches your users exactly as intended. I partner with startups
+          and businesses to create products people enjoy using and brands they
+          remember.{" "}
+          <span className="text-white">Let&apos;s design something great together.</span>
         </motion.p>
 
         <motion.div
@@ -255,7 +301,7 @@ function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-3 bg-panel border border-line rounded-2xl p-5"
+          className="spotlight mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-3 bg-panel border border-line rounded-2xl p-5"
         >
           {personal.map(([k, v, isAvailable]) => (
             <div key={k} className="flex justify-between items-baseline gap-3 border-b border-line/60 pb-3 last:border-0 sm:[&:nth-last-child(2)]:border-0">
@@ -326,9 +372,8 @@ function SkillsSection() {
           Tools I work with <span className="highlight-pill">every day</span>.
         </h2>
         <p className="mt-4 text-muted leading-relaxed text-sm md:text-base">
-          My strongest stack — chosen for speed, scalability, and a polished
-          developer experience. Same technologies featured on the home page,
-          here zoomed in on the ones I use most.
+          Design tools to shape the experience, and a modern stack to ship it,
+          the tools I reach for on every project.
         </p>
       </motion.div>
 
@@ -341,7 +386,7 @@ function SkillsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: i * 0.05 }}
             whileHover={{ y: -4 }}
-            className="group relative bg-panel border border-line rounded-2xl p-5 hover:border-accent/60 transition-colors flex items-center gap-4"
+            className="spotlight group relative bg-panel border border-line rounded-2xl p-5 hover:border-accent/60 transition-colors flex items-center gap-4"
           >
             <div className="relative w-[110px] h-[110px] flex-shrink-0 flex items-center justify-center">
               <SkillRing level={s.level} color={s.color} size={110} />
@@ -389,7 +434,7 @@ function ExperienceSection() {
             {...fadeUp}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             whileHover={{ y: -4 }}
-            className="group bg-panel border border-line rounded-2xl p-6 hover:border-accent/60 transition-colors flex flex-col"
+            className="spotlight group bg-panel border border-line rounded-2xl p-6 hover:border-accent/60 transition-colors flex flex-col"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -465,7 +510,7 @@ function EducationSection() {
               className="grid lg:grid-cols-2 gap-5"
             >
               {education.map((e) => (
-                <article key={e.school} className="bg-panel border border-line rounded-2xl p-6">
+                <article key={e.school} className="spotlight bg-panel border border-line rounded-2xl p-6">
                   <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
                     <GraduationCap size={18} />
                   </div>
@@ -492,7 +537,7 @@ function EducationSection() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                   whileHover={{ y: -4 }}
-                  className="group bg-panel border border-line rounded-2xl p-6 hover:border-accent/60 transition-colors flex flex-col"
+                  className="spotlight group bg-panel border border-line rounded-2xl p-6 hover:border-accent/60 transition-colors flex flex-col"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-accent/30 text-accent">
@@ -540,8 +585,9 @@ function FAQSection() {
           Get Your <span className="highlight-pill">Answers</span> Here
         </h2>
         <p className="mt-5 text-muted">
-          Common questions about working with me. Don&apos;t see yours? Reach
-          out — I usually reply within 24 hours.
+          Everything you need to know about working together, from process
+          and timelines to collaboration and support. Don&apos;t see your
+          question? Reach out; I usually reply within 24 hours.
         </p>
       </motion.div>
 
@@ -553,7 +599,7 @@ function FAQSection() {
               key={f.q}
               {...fadeUp}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="bg-panel border border-line rounded-2xl overflow-hidden"
+              className="spotlight bg-panel border border-line rounded-2xl overflow-hidden"
             >
               <button
                 onClick={() => setOpen(isOpen ? null : i)}

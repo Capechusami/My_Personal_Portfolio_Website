@@ -114,7 +114,7 @@ export default function BlogDetailPage() {
       </div>
 
       {/* CTA */}
-      <div className="mt-16 bg-panel border border-line rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="spotlight mt-16 bg-panel border border-line rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
           <h3 className="font-display text-2xl">Want a website like this?</h3>
           <p className="text-muted text-sm mt-1">
@@ -140,7 +140,7 @@ export default function BlogDetailPage() {
             <Link
               key={o.slug}
               href={`/blogs/${o.slug}`}
-              className="group bg-panel border border-line rounded-2xl overflow-hidden hover:border-accent/60 transition-colors"
+              className="spotlight group bg-panel border border-line rounded-2xl overflow-hidden hover:border-accent/60 transition-colors"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image

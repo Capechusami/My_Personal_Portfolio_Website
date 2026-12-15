@@ -67,7 +67,7 @@ export default function PortfolioPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: i * 0.05 }}
               whileHover={{ y: -4 }}
-              className="group relative rounded-2xl overflow-hidden border border-line bg-panel hover:border-accent/60 transition-colors"
+              className="spotlight group relative rounded-2xl overflow-hidden border border-line bg-panel hover:border-accent/60 transition-colors"
             >
               <CardWrapper>
                 <div className="relative aspect-[32/15] overflow-hidden bg-black">
@@ -106,7 +106,7 @@ export default function PortfolioPage() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="mt-12 bg-panel border border-line rounded-2xl p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+        className="spotlight mt-12 bg-panel border border-line rounded-2xl p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
       >
         <div>
           <h3 className="font-display text-2xl">Have a project in mind?</h3>

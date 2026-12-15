@@ -78,7 +78,7 @@ export default function ContactPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           onSubmit={onSubmit}
-          className="bg-panel border border-line rounded-2xl p-6 md:p-8 flex flex-col gap-5 h-full"
+          className="spotlight bg-panel border border-line rounded-2xl p-6 md:p-8 flex flex-col gap-5 h-full"
         >
           <div className="grid sm:grid-cols-2 gap-5">
             <Field label="Your name" value={form.name} onChange={(v) => update("name", v)} required />
@@ -149,7 +149,7 @@ export default function ContactPage() {
             value="Addis Ababa, Ethiopia"
           />
 
-          <div className="bg-panel border border-line rounded-2xl p-6 flex-1">
+          <div className="spotlight bg-panel border border-line rounded-2xl p-6 flex-1">
             <h4 className="font-display text-lg">Connect with me</h4>
             <p className="mt-2 text-sm text-muted leading-relaxed">
               Prefer a different channel? Reach out anywhere — I usually reply
@@ -206,7 +206,7 @@ function InfoCard({
   href?: string;
 }) {
   const content = (
-    <div className="flex items-center gap-4 bg-panel border border-line rounded-2xl p-5 hover:border-accent/60 transition-colors">
+    <div className="spotlight flex items-center gap-4 bg-panel border border-line rounded-2xl p-5 hover:border-accent/60 transition-colors">
       <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
         <Icon size={18} />
       </div>
