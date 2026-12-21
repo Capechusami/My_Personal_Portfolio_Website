@@ -29,7 +29,7 @@ const fadeUp = {
 /* ---------------- Data ---------------- */
 
 const stats = [
-  { n: 2, s: "+", l: "Years of Experience", pad: 2 },
+  { n: 3, s: "+", l: "Years of Experience", pad: 2 },
   { n: 10, s: "+", l: "Projects Completed" },
   { n: 15, s: "+", l: "Satisfied Clients" },
 ];
